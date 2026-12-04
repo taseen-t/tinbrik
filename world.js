@@ -247,6 +247,34 @@ for (const b of document.querySelectorAll('.ft-copy')) {
   });
 }
 
+const hwCmp = $('#hwCmp');
+// Key / All: Key keeps only "The basics".
+const hwSeg = document.querySelectorAll('.hw-seg button');
+hwSeg.forEach((b) => b.addEventListener('click', () => { hwSeg.forEach((x) => x.setAttribute('aria-pressed', x === b)); hwCmp.dataset.view = b.dataset.v; }));
+// Phones: the picker chooses which plan's column shows.
+const hwPick = $('.hw-pick select');
+hwCmp.dataset.show = hwPick.value;
+hwPick.addEventListener('change', () => { hwCmp.dataset.show = hwPick.value; });
+
+// Once the plan header sticks, it paints the page colour above itself so rows don't show behind the nav.
+{
+  const head = $('.hw-cmp thead');
+  addEventListener('scroll', () => head.classList.toggle('stuck', head.parentElement.getBoundingClientRect().top < 64), { passive: true });
+}
+
+
+// Magnetic buttons: card and table buttons lean up to 8px toward a nearby mouse.
+if (!reduce) for (const b of document.querySelectorAll('.hw .pill')) {
+  b.classList.add('mag');
+  b.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const r = b.getBoundingClientRect();
+    const dx = clamp((e.clientX - r.left - r.width / 2) / (r.width / 2), -1, 1), dy = clamp((e.clientY - r.top - r.height / 2) / (r.height / 2), -1, 1);
+    b.style.translate = `${(dx * 8).toFixed(1)}px ${(dy * 5).toFixed(1)}px`;
+  });
+  b.addEventListener('pointerleave', () => { b.style.translate = ''; });
+}
+
 // ---------- Tab title while away ----------
 const title = document.title;
 document.addEventListener('visibilitychange', () => {
