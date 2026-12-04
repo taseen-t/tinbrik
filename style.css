@@ -489,3 +489,43 @@ details[open] .hw-x::after { rotate: 0deg; }
   .hint i::after { animation: none; translate: 0 15px; }
   .nav, .nav[data-state] { translate: none; }
 }
+
+/* Selected work: Collins-style strip of tall cards, then Ragged Edge-style rows (Taseen's 21 Nov pick, real work from Talha). */
+.wk { padding: 12svh 24px 0; }
+.wk a { color: inherit; text-decoration: none; }
+.wk-k { margin: 0; font-size: var(--fs-s); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.wk-strip { display: flex; gap: 12px; margin: 7svh -24px 0; padding: 40px 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none; align-items: center; }
+.wk-strip::-webkit-scrollbar { display: none; }
+.wk-strip li { flex: 0 0 clamp(220px, 22vw, 340px); scroll-snap-align: center; }
+.wk-card { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: var(--surface); transition: scale .5s var(--ease-out); }
+.wk-card img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.wk-card::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(#0000, #000a); }
+.wk-cn { position: absolute; left: 18px; bottom: 16px; z-index: 1; color: #fff; font-size: 20px; font-weight: 500; letter-spacing: -.01em; }
+.wk-card:hover, .wk-card:focus-visible { scale: 1.06; }
+.wk-card:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.wk-rows { margin-top: 6svh; }
+.wk-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 32px; padding: 24px 0 64px; border-top: 1px solid var(--faint); scroll-margin-top: 80px; }
+.wk-txt { display: flex; flex-direction: column; min-height: 100%; }
+.wk-no { font-size: var(--fs-s); color: var(--muted); font-variant-numeric: tabular-nums; }
+.wk-row h3 { margin: 10px 0 0; font-size: clamp(34px, 4.6vw, 76px); line-height: 1; letter-spacing: -.04em; font-weight: 500; }
+.wk-meta { margin-top: auto; padding-top: 28px; }
+.wk-meta p { margin: 0 0 14px; max-width: 34ch; font-size: var(--fs-m); line-height: var(--lh-m); color: var(--muted); }
+.wk-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.wk-tags li { padding: 5px 12px; border-radius: 99px; background: var(--pill); font-size: var(--fs-s); }
+/* Ragged Edge's curved notch: a quarter circle cut from the image's bottom-left corner. */
+.wk-img { aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: var(--surface);
+  mask: radial-gradient(circle 56px at 0 100%, #0000 98%, #000); }
+.wk-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale .7s var(--ease-out); }
+.wk-row:hover .wk-img img { scale: 1.04; }
+.wk-icons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.wk-icons li { aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: var(--surface); }
+.wk-icons img { width: 100%; height: 100%; object-fit: cover; transition: scale .6s var(--ease-out); }
+.wk-icons li:hover img { scale: 1.08; }
+@media (max-width: 760px) {
+  .wk { padding: 10svh 16px 0; }
+  .wk-strip { margin-inline: -16px; padding-inline: 16px; }
+  .wk-strip li { flex-basis: 64vw; }
+  .wk-row { grid-template-columns: 1fr; gap: 20px; padding-bottom: 44px; }
+  .wk-icons { grid-template-columns: repeat(2, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .wk-card, .wk-img img, .wk-icons img { transition: none; } }
