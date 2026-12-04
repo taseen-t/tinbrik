@@ -573,3 +573,84 @@ details[open] .hw-x::after { rotate: 0deg; }
 @media (prefers-reduced-motion: reduce) {
   .lb-img img, .lb[data-l="1"] li a, .lb[data-l="1"] .lb-cap, .lb[data-l="2"] li { transition: none; }
 }
+
+/* 4 · Pile (Halvo): headline left, a diagonal pile of cards right, categories that pull cards out. */
+.lb[data-l="4"] { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); align-items: center; gap: 24px; }
+.lb-pile { position: relative; height: clamp(440px, 42vw, 620px); perspective: 1400px; }
+.lb[data-l="4"] .lb-list { position: absolute; inset: 0; transform-style: preserve-3d; }
+.lb[data-l="4"] .lb-list > li { position: absolute; left: 8%; bottom: 6%; width: clamp(200px, 20vw, 300px);
+  transform: translate3d(calc(var(--k) * 30px), calc(var(--k) * -30px), calc(var(--k) * -40px)) rotateY(-38deg) rotateX(8deg); transition: transform .55s var(--ease-out); }
+.lb[data-l="4"] .lb-list > li[data-out] { transform: translate3d(calc(var(--k) * 30px - 110px), calc(var(--k) * -30px + 10px), calc(var(--k) * -40px + 60px)) rotateY(-12deg) rotateX(4deg); }
+.lb[data-l="4"] .lb-img { aspect-ratio: 4 / 3; border-radius: 6px; box-shadow: -10px 14px 30px -18px #11111173; }
+.lb[data-l="4"] .lb-cap { display: none; }
+.lb-cats { position: absolute; right: 0; bottom: 6%; z-index: 30; margin: 0; padding: 0; list-style: none; text-align: right; font: 12px/1.9 ui-monospace, Menlo, monospace; color: var(--muted); }
+.lb-cats li { cursor: default; transition: color .2s; }
+.lb-cats li:hover { color: var(--ink); }
+.lb-cats li::after { content: " ↗"; }
+.lb[data-l="4"] .lb-now, .lb[data-l="5"] .lb-now { position: absolute; left: 0; bottom: -8px; display: flex; gap: 10px; align-items: baseline; margin: 0; }
+.lb[data-l="4"] .lb-now b, .lb[data-l="5"] .lb-now b { font-weight: 500; }
+.lb[data-l="4"] .lb-now span { font-size: var(--fs-s); color: var(--muted); }
+
+/* 5 · Spotlight (Saint Antonien): the chosen experiment fills a rounded panel; small cards along the bottom pick it. */
+.lb[data-l="5"] { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; min-height: min(86svh, 820px); margin: 12svh 12px 0; padding: 56px 36px 32px; border-radius: 28px; overflow: hidden; color: #fff; }
+.lb-bg { position: absolute; inset: 0; z-index: -1; background: var(--ink); }
+.lb-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.04; transition: opacity .8s, scale 6s linear; }
+.lb-bg img.on { opacity: 1; scale: 1; }
+.lb-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #000000b3, #0000 60%), linear-gradient(#0000 55%, #000000b3); }
+.lb[data-l="5"] .lb-k, .lb[data-l="5"] .lb-p { color: #ffffffb3; }
+.lb[data-l="5"] .lb-p a { color: #fff; border-color: #fff; }
+.lb[data-l="5"] .hw-h em { background-image: none; }
+.lb[data-l="5"] .lb-list { display: flex; gap: 8px; align-self: flex-end; max-width: 100%; overflow-x: auto; scrollbar-width: none; padding: 4px; }
+.lb[data-l="5"] li { flex: 0 0 112px; }
+.lb[data-l="5"] .lb-img { aspect-ratio: 4 / 3; border-radius: 10px; opacity: .55; transition: opacity .3s, translate .3s var(--ease-out); }
+.lb[data-l="5"] li[data-on] .lb-img { opacity: 1; translate: 0 -6px; outline: 2px solid #fff; outline-offset: 2px; }
+.lb[data-l="5"] .lb-cap { display: none; }
+.lb[data-l="5"] .lb-now { left: 36px; bottom: 150px; flex-direction: column; gap: 2px; }
+.lb[data-l="5"] .lb-now b { font-size: 24px; letter-spacing: -.02em; }
+.lb[data-l="5"] .lb-now span { font-size: var(--fs-s); color: #ffffffb3; }
+
+/* 6 · Hand of cards ("A place to display your masterpiece"): centred heading, cards fanned like a hand. */
+.lb[data-l="6"] .lb-top { align-items: center; margin-inline: auto; text-align: center; }
+.lb[data-l="6"] .lb-list { display: flex; justify-content: center; padding: 40px 0 20px; }
+.lb[data-l="6"] li { position: relative; flex: 0 0 clamp(130px, 12.5vw, 200px); margin-left: clamp(-96px, -6.6vw, -56px);
+  rotate: calc(var(--d) * 5deg); translate: 0 calc(var(--a) * var(--a) * 4px); transform-origin: 50% 120%; transition: translate .4s var(--ease-out), rotate .4s var(--ease-out), scale .4s var(--ease-out); }
+.lb[data-l="6"] li:first-child { margin-left: 0; }
+.lb[data-l="6"] li:hover, .lb[data-l="6"] li:focus-within { z-index: 30 !important; rotate: 0deg; translate: 0 -36px; scale: 1.1; }
+.lb[data-l="6"] .lb-img { aspect-ratio: 3 / 4; border-radius: 14px; box-shadow: 0 18px 40px -20px #11111180; border: 4px solid #fff; }
+.lb[data-l="6"] .lb-cap { position: absolute; left: 50%; bottom: calc(100% + 10px); width: max-content; translate: -50% 6px; padding: 6px 12px; border-radius: 10px; background: var(--ink); color: #fff; opacity: 0; transition: opacity .2s, translate .3s var(--ease-out); pointer-events: none; }
+.lb[data-l="6"] .lb-cap span { color: #ffffffa0; }
+.lb[data-l="6"] li:hover .lb-cap { opacity: 1; translate: -50% 0; }
+
+/* 7 · Shuffle stack (orange collage): a loose pile; the top photo flies off and goes to the back. */
+.lb[data-l="7"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-rows: auto auto; column-gap: 40px; align-items: center; }
+.lb[data-l="7"] .lb-top { grid-row: span 2; }
+.lb[data-l="7"] .lb-list { position: relative; height: clamp(360px, 34vw, 500px); }
+.lb[data-l="7"] li { position: absolute; left: 50%; top: 6%; width: clamp(280px, 30vw, 460px); transition: translate .5s var(--ease-out), rotate .5s var(--ease-out), opacity .3s; }
+.lb[data-l="7"] li.lb-out { translate: 60% -10% !important; rotate: 14deg !important; opacity: 0 !important; }
+.lb[data-l="7"] .lb-img { aspect-ratio: 4 / 3; border-radius: 12px; border: 6px solid #fff; box-shadow: 0 20px 44px -24px #11111199; }
+.lb[data-l="7"] .lb-cap { display: none; }
+.lb[data-l="7"] .lb-ctl { justify-content: space-between; margin-top: 8px; }
+.lb[data-l="7"] .lb-now { align-items: flex-start; text-align: left; }
+
+/* 8 · Coverflow (Journal): one row, the middle card flat, the others turned away in 3D. */
+.lb[data-l="8"] .lb-top { align-items: center; margin-inline: auto; text-align: center; }
+.lb[data-l="8"] .lb-list { position: relative; height: clamp(280px, 30vw, 440px); perspective: 1200px; transform-style: preserve-3d; }
+.lb[data-l="8"] li { position: absolute; left: 50%; top: 0; width: clamp(240px, 28vw, 420px);
+  transform: translateX(calc(-50% + var(--d) * 46%)) translateZ(calc(var(--a, 0) * -140px)) rotateY(calc(var(--d) * -38deg)); transition: transform .7s var(--ease-out), opacity .4s; }
+.lb[data-l="8"] li[style*="--a:3"], .lb[data-l="8"] li[style*="--a:4"] { opacity: 0; }
+.lb[data-l="8"] .lb-img { aspect-ratio: 4 / 3; border-radius: 16px; box-shadow: 0 30px 60px -30px #11111199; }
+.lb[data-l="8"] .lb-cap { display: none; }
+
+@media (max-width: 760px) {
+  .lb[data-l="4"], .lb[data-l="7"] { grid-template-columns: 1fr; }
+  .lb[data-l="4"] .lb-list > li { width: 46vw; }
+  .lb-cats { display: none; }
+  .lb[data-l="5"] { margin-inline: 8px; padding: 40px 16px 20px; }
+  .lb[data-l="5"] .lb-now { left: 16px; bottom: 120px; }
+  .lb[data-l="6"] .lb-list { flex-wrap: wrap; gap: 10px; }
+  .lb[data-l="6"] li { flex-basis: 40%; margin: 0; rotate: none; translate: none; }
+  .lb[data-l="6"] .lb-cap { position: static; translate: none; opacity: 1; background: none; color: var(--ink); padding: 6px 0 0; }
+  .lb[data-l="6"] .lb-cap span { color: var(--muted); }
+  .lb[data-l="7"] li { width: 78vw; }
+  .lb[data-l="8"] li { width: 64vw; }
+}

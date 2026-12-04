@@ -2,6 +2,11 @@
 // 1 Scatter: Pinterest pin 873557658955176380 (Art Gallery, "Find Inspiration Wherever You Are")
 // 2 Fan: Dribbble shot 24215521 (Chirag Madhu, "My Visual Diary" gallery)
 // 3 Wall: Pinterest pin 418905202861344160 (Phantom Studios curved wall)
+// 4 Pile: Pinterest pin 1082693566763677606 (Halvo, "Every project starts as a pile of ideas")
+// 5 Spotlight: Pinterest pin 160088961741878822 ("Saint Antonien" interactive cards)
+// 6 Hand: Pinterest pin 737183032788146890 ("A place to display your masterpiece")
+// 7 Shuffle: Pinterest pin 926052742136483757 (orange photo stack)
+// 8 Coverflow: Pinterest pin 581457001936223935 ("Journal" carousel)
 // Keep the picked one, delete the rest.
 const lab = document.getElementById('lab');
 const list = lab.querySelector('.lb-list');
@@ -31,7 +36,7 @@ if (l === 1) {
   }
 }
 
-if (l === 2) {
+if (l === 2 || l === 8) {
   // A fan of cards: the current one in the middle, neighbours tilted behind it. Chips filter, arrows and side cards move it.
   const cats = [['all', 'All'], ['buttons', 'Buttons'], ['cards', 'Cards'], ['ui', 'UI'], ['icons', 'Icons and 3D']];
   const chips = document.createElement('div');
@@ -40,7 +45,7 @@ if (l === 2) {
   const ctl = document.createElement('div');
   ctl.className = 'lb-ctl';
   ctl.innerHTML = '<button type="button" class="lb-prev" aria-label="Previous">←</button><p class="lb-now" aria-live="polite"></p><button type="button" class="lb-next" aria-label="Next">→</button>';
-  list.before(chips);
+  if (l === 2) list.before(chips);
   list.after(ctl);
   let shown = items, cur = 0;
   const lay = () => {
@@ -95,8 +100,85 @@ if (l === 3) {
   }
 }
 
+
+const cats = { buttons: 'Buttons', cards: 'Cards', ui: 'UI', icons: 'Icons and 3D' };
+const capOf = (li) => li.querySelector('.lb-cap').innerHTML;
+
+if (l === 4) {
+  // A diagonal pile of cards; hovering a card or a category on the right pulls cards out of the pile.
+  const stage = document.createElement('div');
+  stage.className = 'lb-pile';
+  const side = document.createElement('ul');
+  side.className = 'lb-cats';
+  side.innerHTML = '<li data-k="all">All</li>' + Object.entries(cats).map(([k, n]) => `<li data-k="${k}">${n}</li>`).join('');
+  const now = document.createElement('p');
+  now.className = 'lb-now';
+  list.before(stage);
+  stage.append(list, side, now);
+  items.forEach((li, i) => { li.style.setProperty('--k', i); li.style.zIndex = items.length - i; });
+  const pull = (pred) => items.forEach((li) => li.toggleAttribute('data-out', pred(li)));
+  items.forEach((li) => li.addEventListener('pointerenter', () => { pull((x) => x === li); now.innerHTML = capOf(li); }));
+  list.addEventListener('pointerleave', () => { pull(() => false); now.textContent = ''; });
+  side.querySelectorAll('li').forEach((c) => c.addEventListener('pointerenter', () => pull((x) => c.dataset.k === 'all' || x.dataset.c === c.dataset.k)));
+  side.addEventListener('pointerleave', () => pull(() => false));
+}
+
+if (l === 5) {
+  // The chosen experiment fills the background; small cards along the bottom choose it. Moves on every 6 s.
+  const bg = document.createElement('div');
+  bg.className = 'lb-bg';
+  bg.innerHTML = '<img alt=""><img alt="">';
+  const now = document.createElement('p');
+  now.className = 'lb-now';
+  lab.prepend(bg);
+  list.before(now);
+  const imgs = bg.querySelectorAll('img');
+  let cur = -1, flip = 0, timer;
+  const show = (i) => {
+    cur = (i + items.length) % items.length; flip ^= 1;
+    imgs[flip].src = items[cur].querySelector('img').src;
+    imgs.forEach((im, k) => im.classList.toggle('on', k === flip));
+    items.forEach((li, k) => li.toggleAttribute('data-on', k === cur));
+    now.innerHTML = capOf(items[cur]);
+  };
+  const restart = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => { if (!lab.matches(':hover') && !paused()) show(cur + 1); }, 6000); };
+  items.forEach((li, k) => { li.addEventListener('pointerenter', () => { show(k); restart(); }); li.querySelector('a').addEventListener('focus', () => show(k)); });
+  show(0); restart();
+}
+
+if (l === 6) {
+  // Cards held like a hand of playing cards; the one under the mouse lifts out.
+  const mid = (items.length - 1) / 2;
+  items.forEach((li, i) => { const d = i - mid; li.style.cssText = `--d:${d};--a:${Math.abs(d)};z-index:${i + 1}`; });
+}
+
+if (l === 7) {
+  // A loose stack of photos; clicking the top one (or Next) sends it to the back.
+  const order = [...items];
+  const ctl = document.createElement('div');
+  ctl.className = 'lb-ctl';
+  ctl.innerHTML = '<p class="lb-now" aria-live="polite"></p><button type="button" class="lb-next" aria-label="Next">→</button>';
+  list.after(ctl);
+  const tilt = items.map((_, i) => [((i * 37) % 15) - 7, ((i * 53) % 21) - 10, ((i * 29) % 17) - 8]);
+  const lay = () => order.forEach((li, i) => {
+    const [r, x, y] = tilt[items.indexOf(li)];
+    li.style.cssText = `z-index:${order.length - i};rotate:${i ? r : 0}deg;translate:calc(-50% + ${i ? x : 0}px) ${i ? y : 0}px;opacity:${i > 5 ? 0 : 1}`;
+    li.toggleAttribute('data-on', i === 0);
+    li.querySelector('a').tabIndex = i ? -1 : 0;
+  });
+  const next = () => {
+    const top = order[0];
+    top.classList.add('lb-out');
+    setTimeout(() => { top.classList.remove('lb-out'); order.push(order.shift()); lay(); ctl.querySelector('.lb-now').innerHTML = capOf(order[0]); }, reduce ? 0 : 380);
+  };
+  items.forEach((li) => li.querySelector('a').addEventListener('click', (e) => { if (li === order[0] && !e.metaKey) { e.preventDefault(); next(); } }));
+  ctl.querySelector('.lb-next').addEventListener('click', next);
+  lay();
+  ctl.querySelector('.lb-now').innerHTML = capOf(order[0]);
+}
+
 if (['localhost', '127.0.0.1'].includes(location.hostname)) {
-  const names = ['Scatter · Pinterest art gallery', 'Fan · Dribbble Chirag Madhu', 'Curved wall · Phantom Studios'];
+  const names = ['Scatter · Pinterest art gallery', 'Fan · Dribbble Chirag Madhu', 'Curved wall · Phantom Studios', 'Pile · Halvo', 'Spotlight · Saint Antonien', 'Hand of cards · Masterpiece', 'Shuffle stack · orange collage', 'Coverflow · Journal'];
   const bar = document.createElement('nav');
   bar.className = 'lb-sw';
   bar.setAttribute('aria-label', 'Review styles');
