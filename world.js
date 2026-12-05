@@ -223,9 +223,9 @@ document.querySelectorAll('[data-reveal]').forEach((el) => revealIO.observe(el))
 // Service cards play their clip while hovered (one at a time, like the wall). Not with reduced motion.
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   for (const card of document.querySelectorAll('.sv-c')) {
-    const v = card.querySelector('video');
-    card.addEventListener('pointerenter', () => { v.play().then(() => card.classList.add('playing')).catch(() => {}); });
-    card.addEventListener('pointerleave', () => { v.pause(); card.classList.remove('playing'); d.style.setProperty('--rx', '0deg'); d.style.setProperty('--ry', '0deg'); });
+    const v = card.querySelector('video'); // only cards with a site clip have one; it plays at half speed
+    card.addEventListener('pointerenter', () => { if (v) { v.playbackRate = 0.5; v.play().then(() => card.classList.add('playing')).catch(() => {}); } });
+    card.addEventListener('pointerleave', () => { v?.pause(); card.classList.remove('playing'); d.style.setProperty('--rx', '0deg'); d.style.setProperty('--ry', '0deg'); });
     const d = card.querySelector('details');
     card.addEventListener('pointermove', (e) => {
       const r = d.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
