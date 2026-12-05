@@ -1,20 +1,5 @@
 [
  {
-  "slug": "extend-robotics",
-  "name": "Extend Robotics",
-  "field": "Robotics",
-  "line": "Extend Robotics trains robots through remote VR teleoperation and runs them on the job. Customers pay for completed work, not equipment.",
-  "versions": [
-   {
-    "label": "Concept",
-    "url": "https://extendrobotics-concept.vercel.app",
-    "hero": "portfolio/projects/extend-robotics-1.webp",
-    "full": "portfolio/projects/extend-robotics-1-full.webp",
-    "h": 6000
-   }
-  ]
- },
- {
   "slug": "segwise",
   "name": "Segwise",
   "field": "Ad analytics",
@@ -25,6 +10,21 @@
     "url": "https://segwise-concept.vercel.app",
     "hero": "portfolio/projects/segwise-1.webp",
     "full": "portfolio/projects/segwise-1-full.webp",
+    "h": 6000
+   }
+  ]
+ },
+ {
+  "slug": "extend-robotics",
+  "name": "Extend Robotics",
+  "field": "Robotics",
+  "line": "Extend Robotics trains robots through remote VR teleoperation and runs them on the job. Customers pay for completed work, not equipment.",
+  "versions": [
+   {
+    "label": "Concept",
+    "url": "https://extendrobotics-concept.vercel.app",
+    "hero": "portfolio/projects/extend-robotics-1.webp",
+    "full": "portfolio/projects/extend-robotics-1-full.webp",
     "h": 6000
    }
   ]
