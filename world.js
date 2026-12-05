@@ -256,21 +256,18 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 }
 
 // Selected work: each card plays a scroll-through of its site from the top while hovered.
-// The first two play by themselves while on screen; the rest play on hover. Phones have no hover,
-// so there the card in the middle of the screen plays instead.
+// Every work card plays while it is on screen and pauses when it leaves. At most two play at once, the two most in
+// view, so the page stays at 60 fps (four 1440 px videos at once drop it). Phones: the card in the middle of the screen.
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const play = (a, on, fromTop) => scrollThrough(a, on, fromTop);
-  const work = [...document.querySelectorAll('.wk-list a')];
-  const auto = work.slice(0, 2);
-  auto.forEach((a) => a.classList.add('auto'));
-  const seen = new IntersectionObserver((es) => es.forEach((e) => play(e.target, e.isIntersecting)), { rootMargin: '0px 0px -10% 0px' });
-  if (matchMedia('(hover: hover)').matches) {
-    auto.forEach((a) => seen.observe(a));
-    work.slice(2).forEach((a) => { a.addEventListener('pointerenter', () => play(a, true, true)); a.addEventListener('pointerleave', () => play(a, false)); });
-  } else {
-    const io = new IntersectionObserver((es) => es.forEach((e) => play(e.target, e.isIntersecting)), { rootMargin: '-35% 0px -35% 0px' });
-    work.forEach((a) => io.observe(a));
-  }
+  const wide = matchMedia('(hover: hover)').matches;
+  const seen = new Map(); // card -> how much of it is on screen (phones: inside the middle band)
+  const pick = () => {
+    const top = [...seen].filter(([, r]) => (wide ? r >= 0.5 : r > 0)).sort((x, y) => y[1] - x[1]).slice(0, wide ? 2 : 1).map(([a]) => a);
+    seen.forEach((_, a) => scrollThrough(a, top.includes(a)));
+  };
+  const io = new IntersectionObserver((es) => { es.forEach((e) => seen.set(e.target, e.intersectionRatio)); pick(); },
+    wide ? { threshold: [0, 0.25, 0.5, 0.75, 1] } : { rootMargin: '-35% 0px -35% 0px', threshold: [0, 0.25, 0.5, 0.75, 1] });
+  document.querySelectorAll('.wk-list a').forEach((a) => io.observe(a));
 }
 
 // Footer: live studio time and copy-email button.

@@ -473,9 +473,6 @@ details[open] .hw-x::after { rotate: 0deg; }
 .wk-img { position: relative; }
 .wk-img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 /* "Hover to watch it scroll": shown on cards that play on hover; gone once playing, and on phones (they play in the middle of the screen). */
-.wk-hint { position: absolute; left: 12px; bottom: 12px; padding: 6px 12px; border-radius: 999px; background: #111111cc; color: #fff; font-size: var(--fs-s); backdrop-filter: blur(6px); transition: opacity .3s; pointer-events: none; }
-.wk-list .auto .wk-hint, .wk-list .playing .wk-hint { opacity: 0; }
-@media (hover: none) { .wk-hint { display: none; } }
 .wk-cap { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; }
 .wk-cap b { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; }
 .wk-meta { grid-column: 2; grid-row: 1; align-self: center; font-size: var(--fs-s); color: var(--muted); }
