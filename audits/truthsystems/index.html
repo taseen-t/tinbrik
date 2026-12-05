@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truthsystems · Website check by Tinbrik</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #111; --muted: #11111199; --line: #1111111a; --soft: #f4f4f2; --hl: #ffe36e; --bad: #e5484d; --good: #2f9e5b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.55 Inter, system-ui, sans-serif; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-left, 0px)); }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.02em; color: inherit; text-decoration: none; }
+  .brand svg { width: 28px; height: 28px; }
+  .go { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 500; }
+  .k { font-size: 13px; color: var(--muted); letter-spacing: 0.02em; }
+  h1 { margin: 6svh 0 12px; font-size: clamp(38px, 6vw, 64px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 500; text-wrap: balance; }
+  h1 em, h2 em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -0.02em; }
+  .lede { max-width: 58ch; color: var(--muted); font-size: 18px; margin: 0; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 32px 0 8px; }
+  .stat { background: var(--soft); border-radius: 16px; padding: 18px 20px; }
+  .stat b { display: block; font-size: clamp(30px, 5vw, 48px); font-weight: 500; letter-spacing: -0.04em; line-height: 1.1; }
+  .stat b.bad { color: var(--bad); }
+  .stat span { font-size: 14px; color: var(--muted); }
+  .src { font-size: 13px; color: var(--muted); margin: 0 0 32px; }
+  section { border-top: 1px solid var(--line); padding: 40px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+  section > div { min-width: 0; }
+  h2 { margin: 6px 0 10px; font-size: clamp(26px, 3.6vw, 36px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 500; text-wrap: balance; }
+  p { margin: 0 0 12px; }
+  .fix { background: var(--soft); border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+  .fix b { font-weight: 600; }
+  figure { margin: 0; position: relative; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 18px 40px #1111110f; }
+  figure img { display: block; width: 100%; height: auto; }
+  figure.phone { max-width: 320px; justify-self: center; border-radius: 28px; }
+  .good { margin: 0 0 8px; background: var(--soft); border-radius: 18px; padding: 22px 24px; }
+  .good h2 { margin-top: 4px; }
+  .mark { position: absolute; border: 3px solid var(--bad); border-radius: 10px; }
+  .mark.ok { border-color: var(--good); }
+  .mark i { position: absolute; left: -3px; top: -30px; background: var(--bad); color: #fff; font: 600 12px/1 Inter, sans-serif; font-style: normal; padding: 6px 8px; border-radius: 8px; white-space: nowrap; }
+  .mark.ok i { background: var(--good); top: auto; bottom: -30px; }
+  figcaption { font-size: 13px; color: var(--muted); padding: 10px 14px; background: #fff; }
+    .good ul { margin: 0; padding-left: 18px; }
+  .good li { margin-bottom: 6px; }
+  .end { text-align: left; padding: 48px 0 10svh; border-top: 1px solid var(--line); }
+  .end h2 mark { background: linear-gradient(transparent 62%, var(--hl) 62%); color: inherit; }
+  .end p { color: var(--muted); max-width: 56ch; }
+  .small { font-size: 13px; color: var(--muted); margin-top: 28px; max-width: 70ch; }
+  @media (max-width: 720px) {
+    section { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat:first-child { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a class="brand" href="https://tinbrik.com/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#111"/><rect x="5" y="8" width="10" height="6" rx="1.5" fill="#fff"/><rect x="17" y="8" width="10" height="6" rx="1.5" fill="#fff"/><rect x="5" y="16" width="4" height="6" rx="1.5" fill="#fff"/><rect x="11" y="16" width="10" height="6" rx="1.5" fill="#ffe36e"/><rect x="23" y="16" width="4" height="6" rx="1.5" fill="#fff"/></svg>tinbrik</a><span class="k">Website check · 6 Dec 2026</span></header>
+  <h1>truthsystems.ai keeps <em>changing</em> for 13 seconds on a phone.</h1>
+  <p class="lede">The headline and the Book a demo button show up fast. But in Google's phone test the page keeps filling in until 13.1 seconds, things jump while it loads, and when the link is shared it has no description or picture.</p>
+  <div class="stats"><div class="stat"><span>Page still filling in at</span><b class="bad">13.1 s</b><span>Google&#x27;s Speed Index, phone</span></div><div class="stat"><span>Layout shift</span><b class="bad">0.108</b><span>Google wants under 0.1</span></div><div class="stat"><span>Google description and share image</span><b class="bad">None</b><span></span></div></div>
+  <p class="src">Google PageSpeed Insights (mobile) on 5 Dec 2026: 74 out of 100, main content at 2.5 s, 420 ms of blocked scripts.</p>
+  <section><div><span class="k">01 · Loading on a phone</span><h2>The headline is quick. <em>Everything after it</em> isn't.</h2><p>The page makes ten requests to the Vimeo player, and Google's test sees the screen still changing until 13.1 s. Parts of the page also move while loading (a layout-shift score of 0.108; Google's "good" line is 0.1), so a tap can land on the wrong thing.</p><p class="fix"><b>Fix:</b> show a still image first and load the Vimeo player only when it scrolls into view, and reserve space for the cards so nothing jumps.</p></div><figure class="phone"><img src="1.jpg" width="585" height="996" alt="iPhone 13, first screen, 5 Dec 2026" loading="lazy"><figcaption>iPhone 13, first screen, 5 Dec 2026</figcaption></figure></section><section><div><span class="k">02 · Search and sharing</span><h2>Google and LinkedIn get <em>no summary</em> of what you do.</h2><p>There's no meta description and no share image, so Google writes its own snippet and a shared link shows a bare card. The title is just "Truthsystems".</p><p>The headline is marked as the main heading twice (one copy is hidden on phones), which blurs what the page is about.</p><p class="fix"><b>Fix:</b> a title and description that say "real-time governance agents", a share image, and one H1.</p></div><figure class=""><img src="2.jpg" width="1440" height="900" alt="Laptop, 1440 px wide, 5 Dec 2026" loading="lazy"><figcaption>Laptop, 1440 px wide, 5 Dec 2026</figcaption></figure></section>
+  <div class="good"><span class="k">Already good</span><h2>Keep these</h2><ul><li>A memorable line: "Govern everything, unlock anything."</li><li>Book a demo on the first screen, on phone and laptop.</li><li>The main headline appears in 2.5 s.</li><li>Real product moments (documents and prompts) instead of stock art.</li></ul></div>
+  <div class="end">
+    <h2>Want these fixed? <mark>We'll walk you through it</mark> on a 30-minute call.</h2>
+    <p>Tinbrik is a small studio that designs and builds websites for AI and tech startups. We'll show you each fix on your own site and send a written quote. Nothing starts unless you say yes.</p>
+    <a class="go" href="https://calendly.com/tinbrik/30min">Book a call</a>
+    <p class="small">How we checked: Google PageSpeed Insights (mobile lab test, 5 Dec 2026), your homepage opened as an iPhone 13 and as a 1440 px laptop, and a read of the page's head tags. We can't see your analytics or signups, so this page only shows what anyone can see from outside. Questions: hello@tinbrik.com</p>
+  </div>
+</div>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
