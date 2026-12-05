@@ -220,12 +220,33 @@ const revealIO = new IntersectionObserver((es) => es.forEach((e) => {
 document.querySelectorAll('[data-reveal]').forEach((el) => revealIO.observe(el));
 
 
-// Service cards play their clip while hovered (one at a time, like the wall). Not with reduced motion.
+// Scroll-through: a card's site recording plays like a video (see .pg in style.css). The clip loads on first play;
+// hover starts it from the top, cards playing on their own resume. While it plays, the bar and time follow it.
+const clock2 = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+function scrollThrough(card, on, fromTop) {
+  const v = card.querySelector('.pg video');
+  if (!v) return;
+  if (!on) { v.pause(); return card.classList.remove('playing'); }
+  if (!v.src) { v.src = v.dataset.src; v.preload = 'auto'; }
+  if (fromTop) v.currentTime = 0;
+  v.play().then(() => {
+    card.classList.add('playing');
+    const bar = card.querySelector('.pg-bar i'), t = card.querySelector('.pg-t');
+    const tick = () => {
+      if (v.paused) return;
+      bar.style.setProperty('--p', (v.currentTime / v.duration || 0).toFixed(4));
+      t.textContent = `${clock2(v.currentTime)} / ${clock2(v.duration || 0)}`;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }).catch(() => {});
+}
+
+// Service cards play their scroll-through while hovered. Not with reduced motion.
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   for (const card of document.querySelectorAll('.sv-c')) {
-    const v = card.querySelector('video'); // only cards with a site clip have one; it plays at half speed
-    card.addEventListener('pointerenter', () => { if (v) { v.playbackRate = 0.5; v.play().then(() => card.classList.add('playing')).catch(() => {}); } });
-    card.addEventListener('pointerleave', () => { v?.pause(); card.classList.remove('playing'); d.style.setProperty('--rx', '0deg'); d.style.setProperty('--ry', '0deg'); });
+    card.addEventListener('pointerenter', () => scrollThrough(card, true, true));
+    card.addEventListener('pointerleave', () => { scrollThrough(card, false); d.style.setProperty('--rx', '0deg'); d.style.setProperty('--ry', '0deg'); });
     const d = card.querySelector('details');
     card.addEventListener('pointermove', (e) => {
       const r = d.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
@@ -235,22 +256,17 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 }
 
 // Selected work: each card plays a scroll-through of its site from the top while hovered.
-// Work videos play at half speed (the clips scroll a whole page in 7 s). The first two play by
-// themselves while on screen; the rest play on hover. Phones have no hover, so there the card in
-// the middle of the screen plays instead.
+// The first two play by themselves while on screen; the rest play on hover. Phones have no hover,
+// so there the card in the middle of the screen plays instead.
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const play = (a, on) => {
-    const v = a.querySelector('video');
-    if (on) { v.preload = 'auto'; v.playbackRate = 0.5; v.play().then(() => a.classList.add('playing')).catch(() => {}); }
-    else { v.pause(); a.classList.remove('playing'); }
-  };
+  const play = (a, on, fromTop) => scrollThrough(a, on, fromTop);
   const work = [...document.querySelectorAll('.wk-list a')];
   const auto = work.slice(0, 2);
   auto.forEach((a) => a.classList.add('auto'));
   const seen = new IntersectionObserver((es) => es.forEach((e) => play(e.target, e.isIntersecting)), { rootMargin: '0px 0px -10% 0px' });
   if (matchMedia('(hover: hover)').matches) {
     auto.forEach((a) => seen.observe(a));
-    work.slice(2).forEach((a) => { a.addEventListener('pointerenter', () => play(a, true)); a.addEventListener('pointerleave', () => play(a, false)); });
+    work.slice(2).forEach((a) => { a.addEventListener('pointerenter', () => play(a, true, true)); a.addEventListener('pointerleave', () => play(a, false)); });
   } else {
     const io = new IntersectionObserver((es) => es.forEach((e) => play(e.target, e.isIntersecting)), { rootMargin: '-35% 0px -35% 0px' });
     work.forEach((a) => io.observe(a));

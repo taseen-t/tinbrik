@@ -272,9 +272,7 @@ html.oven body::after {
 .sv-c summary::-webkit-details-marker { display: none; }
 .sv-c summary:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 14px; }
 .sv-img { position: relative; aspect-ratio: 1; overflow: hidden; }
-.sv-img img, .sv-img video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .6s var(--ease-out), opacity .4s; }
-.sv-img video { opacity: 0; }
-.sv-c.playing .sv-img video { opacity: 1; }
+.sv-img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .6s var(--ease-out), opacity .4s; }
 .sv-c summary:hover .sv-img img { scale: 1.04; }
 .sv-txt { position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 22px 28px 26px; text-align: center; }
 .sv-no { position: absolute; top: 22px; left: 22px; font-size: var(--fs-s); color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -473,9 +471,7 @@ details[open] .hw-x::after { rotate: 0deg; }
 .wk-list a { display: grid; gap: 14px; }
 .wk-img { display: block; overflow: hidden; aspect-ratio: 1.5; border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px #1111110f; }
 .wk-img { position: relative; }
-.wk-img img, .wk-img video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.wk-img video { opacity: 0; transition: opacity .35s; }
-.wk-list .playing .wk-img video { opacity: 1; }
+.wk-img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 /* "Hover to watch it scroll": shown on cards that play on hover; gone once playing, and on phones (they play in the middle of the screen). */
 .wk-hint { position: absolute; left: 12px; bottom: 12px; padding: 6px 12px; border-radius: 999px; background: #111111cc; color: #fff; font-size: var(--fs-s); backdrop-filter: blur(6px); transition: opacity .3s; pointer-events: none; }
 .wk-list .auto .wk-hint, .wk-list .playing .wk-hint { opacity: 0; }
@@ -491,3 +487,17 @@ details[open] .hw-x::after { rotate: 0deg; }
   .wk-list { grid-template-columns: 1fr; gap: 32px; }
   .wk-list > li:first-child .wk-img { aspect-ratio: 1.5; }
 }
+
+/* Site scroll-throughs (work and service cards): a 60 fps recording of the live site that pauses at each section while
+   its animations play. Dressed like a video player: pause sign, time and a progress bar (world.js sets --p and the time).
+   world.js loads the clip on first play and toggles .playing on the card. */
+.pg { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity .35s; background: #fff; }
+.playing .pg { opacity: 1; }
+.pg > video { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.pg-ui { position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 10px; padding: 28px 14px 12px; background: linear-gradient(#0000, #00000073); color: #fff; font: 500 12px/1 ui-monospace, Menlo, monospace; }
+.pg-play { position: relative; flex: none; width: 10px; height: 12px; }
+.pg-play::before, .pg-play::after { content: ""; position: absolute; top: 0; width: 3px; height: 12px; border-radius: 1px; background: #fff; } /* pause bars while it plays */
+.pg-play::before { left: 0; } .pg-play::after { right: 0; }
+.pg-bar { flex: 1; height: 3px; border-radius: 3px; background: #ffffff4d; overflow: hidden; }
+.pg-bar i { display: block; height: 100%; background: var(--hl, #ffe36e); transform-origin: left; transform: scaleX(var(--p, 0)); }
+@media (prefers-reduced-motion: reduce) { .pg { display: none; } }

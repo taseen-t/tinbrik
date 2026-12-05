@@ -20,10 +20,17 @@ def count(p):
     return f' · {n} versions' if n > 1 else ' · Hero section' if label == 'Hero' else ''
 
 
+def scroll(slug):
+    """The card's scroll-through: portfolio/projects/<slug>.mp4, a 60 fps recording of the live site that stops at each
+    section while its animations play (1440x960). world.js loads it on first play and drives the time and bar."""
+    return (f'<span class="pg" aria-hidden="true"><video data-src="portfolio/projects/{slug}.mp4" muted loop playsinline preload="none"></video>'
+            '<span class="pg-ui"><span class="pg-play"></span><span class="pg-t">0:00</span><span class="pg-bar"><i></i></span></span></span>')
+
+
 # ---------- Home: Selected work list ----------
 cards = ''.join(
     f'<li><a href="projects/{p["slug"]}/"><span class="wk-img"><img src="{p["versions"][0]["hero"]}" alt="{e(p["name"])} concept site" '
-    f'width="1440" height="960" loading="lazy" decoding="async"><video src="portfolio/projects/{p["slug"]}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="wk-hint" aria-hidden="true">Hover to watch it scroll</span></span><span class="wk-cap"><b>{e(p["name"])}</b>'
+    f'width="1440" height="960" loading="lazy" decoding="async">{scroll(p["slug"])}<span class="wk-hint" aria-hidden="true">Hover to watch it scroll</span></span><span class="wk-cap"><b>{e(p["name"])}</b>'
     f'<span class="wk-line">{e(p["line"])}</span><span class="wk-meta">{e(p["field"])}{count(p)}</span></span></a></li>'
     for p in projects)
 home = (root / 'index.html').read_text()
