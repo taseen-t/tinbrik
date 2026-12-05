@@ -355,11 +355,10 @@ details[open] .hw-x::after { rotate: 0deg; }
 .ft-copy { vertical-align: middle; margin-left: 4px; letter-spacing: 0; }
 .ft-note { display: flex; align-items: center; gap: 8px; margin: 18px 0 0; color: var(--muted); }
 .ft-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--hl); box-shadow: 0 0 0 4px #ffe36e59; }
-.ft-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.ft-cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 .ft-cols h3 { margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--ink); font-size: var(--fs-m); font-weight: 400; color: var(--muted); }
 .ft-cols ul { margin: 0; padding: 0; list-style: none; }
 .ft-cols a { display: inline-flex; align-items: center; gap: 8px; padding: 2px 0; font-size: 18px; }
-.ft-ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .ft-cols a:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* Locomotive's address lines: big type with small boxed bits inside. */
 .ft-addr { display: flex; flex-direction: column; font-style: normal; font-size: clamp(22px, 2.6vw, 42px); line-height: 1.12; letter-spacing: -0.03em; }
