@@ -234,6 +234,23 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   }
 }
 
+// Selected work: each card plays a scroll-through of its site from the top while hovered.
+// Phones have no hover, so there the card in the middle of the screen plays instead.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const play = (a, on) => {
+    const v = a.querySelector('video');
+    if (on) { v.currentTime = 0; v.play().then(() => a.classList.add('playing')).catch(() => {}); }
+    else { v.pause(); a.classList.remove('playing'); }
+  };
+  const work = [...document.querySelectorAll('.wk-list a')];
+  if (matchMedia('(hover: hover)').matches) {
+    work.forEach((a) => { a.addEventListener('pointerenter', () => play(a, true)); a.addEventListener('pointerleave', () => play(a, false)); });
+  } else {
+    const io = new IntersectionObserver((es) => es.forEach((e) => play(e.target, e.isIntersecting)), { rootMargin: '-35% 0px -35% 0px' });
+    work.forEach((a) => io.observe(a));
+  }
+}
+
 // Footer: live studio time and copy-email button.
 const clock = $('.ft-time'), fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' });
 const tick = () => { clock.textContent = `${fmt.format(new Date())} PKT`; };

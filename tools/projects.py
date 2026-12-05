@@ -23,7 +23,7 @@ def count(p):
 # ---------- Home: Selected work list ----------
 cards = ''.join(
     f'<li><a href="projects/{p["slug"]}/"><span class="wk-img"><img src="{p["versions"][0]["hero"]}" alt="{e(p["name"])} concept site" '
-    f'width="1440" height="960" loading="lazy" decoding="async"></span><span class="wk-cap"><b>{e(p["name"])}</b>'
+    f'width="1440" height="960" loading="lazy" decoding="async"><video src="portfolio/projects/{p["slug"]}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></span><span class="wk-cap"><b>{e(p["name"])}</b>'
     f'<span class="wk-line">{e(p["line"])}</span><span class="wk-meta">{e(p["field"])}{count(p)}</span></span></a></li>'
     for p in projects)
 home = (root / 'index.html').read_text()
