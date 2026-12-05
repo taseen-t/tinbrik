@@ -15,6 +15,12 @@ projects = json.loads((root / 'projects.json').read_text())
 BOOK = 'https://calendly.com/tinbrik/30min'
 
 
+def kind(p):
+    """The project's field for titles and alt text, lower-cased unless it starts with an acronym (AI, SQL)."""
+    f = p['field']
+    return f if f[:2].isupper() else f[0].lower() + f[1:]
+
+
 def count(p):
     n, label = len(p['versions']), p['versions'][0]['label']
     return f' · {n} versions' if n > 1 else ' · Hero section' if label == 'Hero' else ''
@@ -39,7 +45,7 @@ def og(p):
 
 # ---------- Home: Selected work list ----------
 cards = ''.join(
-    f'<li><a href="projects/{p["slug"]}/"><span class="wk-img"><img src="{p["versions"][0]["hero"]}" alt="{e(p["name"])} concept site" '
+    f'<li><a href="projects/{p["slug"]}/"><span class="wk-img"><img src="{p["versions"][0]["hero"]}" alt="{e(p["name"])} website concept ({e(kind(p))})" '
     f'width="1440" height="960" loading="lazy" decoding="async">{scroll(p["slug"])}</span><span class="wk-cap"><b>{e(p["name"])}</b>'
     f'<span class="wk-line">{e(p["line"])}</span><span class="wk-meta">{e(p["field"])}{count(p)}</span></span></a></li>'
     for p in projects)
@@ -62,12 +68,12 @@ for i, p in enumerate(projects):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{e(p["name"])} concept · Tinbrik</title>
+  <title>{e(p["name"])} website concept ({e(kind(p))}) · Tinbrik</title>
   <meta name="description" content="A website concept for {e(p["name"])} by Tinbrik. {e(p["line"])}">
   <link rel="canonical" href="https://tinbrik.com/projects/{p["slug"]}/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Tinbrik">
-  <meta property="og:title" content="{e(p["name"])} concept · Tinbrik">
+  <meta property="og:title" content="{e(p["name"])} website concept · Tinbrik">
   <meta property="og:description" content="A website concept for {e(p["name"])} by Tinbrik. {e(p["line"])}">
   <meta property="og:url" content="https://tinbrik.com/projects/{p["slug"]}/">
   <meta property="og:image" content="https://tinbrik.com/{og(p)}">
