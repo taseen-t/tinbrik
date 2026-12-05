@@ -340,15 +340,6 @@ details[open] .hw-x::after { rotate: 0deg; }
 .ft-top { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
 .ft-left { display: flex; flex-direction: column; gap: 32px; }
 .ft-tag { color: var(--muted); }
-.ft-news { display: flex; flex-direction: column; gap: 10px; max-width: 360px; }
-.ft-news label { font-size: var(--fs-s); text-transform: uppercase; letter-spacing: .04em; }
-.ft-field { display: flex; border-bottom: 1px solid var(--ink); }
-.ft-field input { flex: 1; min-width: 0; padding: 8px 0; border: 0; background: none; font: inherit; color: var(--ink); outline: none; }
-.ft-field button { padding: 0 4px; border: 0; background: none; font: inherit; font-size: 20px; cursor: pointer; }
-.ft-field:focus-within { border-bottom-color: var(--hl); box-shadow: 0 1px 0 var(--hl); }
-.ft-ok { display: none; font-size: var(--fs-s); color: var(--muted); }
-.ft-news.done .ft-field { display: none; }
-.ft-news.done .ft-ok { display: block; }
 .ft-big { margin: 0; max-width: 22ch; font-size: clamp(28px, 3.4vw, 52px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 500; }
 .ft-big a { display: inline-block; border-bottom: 3px solid var(--hl); }
 .ft-big a:hover { background: var(--hl); }
@@ -485,6 +476,10 @@ details[open] .hw-x::after { rotate: 0deg; }
 .wk-img img, .wk-img video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .wk-img video { opacity: 0; transition: opacity .35s; }
 .wk-list .playing .wk-img video { opacity: 1; }
+/* "Hover to watch it scroll": shown on cards that play on hover; gone once playing, and on phones (they play in the middle of the screen). */
+.wk-hint { position: absolute; left: 12px; bottom: 12px; padding: 6px 12px; border-radius: 999px; background: #111111cc; color: #fff; font-size: var(--fs-s); backdrop-filter: blur(6px); transition: opacity .3s; pointer-events: none; }
+.wk-list .auto .wk-hint, .wk-list .playing .wk-hint { opacity: 0; }
+@media (hover: none) { .wk-hint { display: none; } }
 .wk-cap { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; }
 .wk-cap b { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; }
 .wk-meta { grid-column: 2; grid-row: 1; align-self: center; font-size: var(--fs-s); color: var(--muted); }

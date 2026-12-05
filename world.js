@@ -235,16 +235,22 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 }
 
 // Selected work: each card plays a scroll-through of its site from the top while hovered.
-// Phones have no hover, so there the card in the middle of the screen plays instead.
+// Work videos play at half speed (the clips scroll a whole page in 7 s). The first two play by
+// themselves while on screen; the rest play on hover. Phones have no hover, so there the card in
+// the middle of the screen plays instead.
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const play = (a, on) => {
     const v = a.querySelector('video');
-    if (on) { v.currentTime = 0; v.play().then(() => a.classList.add('playing')).catch(() => {}); }
+    if (on) { v.preload = 'auto'; v.playbackRate = 0.5; v.play().then(() => a.classList.add('playing')).catch(() => {}); }
     else { v.pause(); a.classList.remove('playing'); }
   };
   const work = [...document.querySelectorAll('.wk-list a')];
+  const auto = work.slice(0, 2);
+  auto.forEach((a) => a.classList.add('auto'));
+  const seen = new IntersectionObserver((es) => es.forEach((e) => play(e.target, e.isIntersecting)), { rootMargin: '0px 0px -10% 0px' });
   if (matchMedia('(hover: hover)').matches) {
-    work.forEach((a) => { a.addEventListener('pointerenter', () => play(a, true)); a.addEventListener('pointerleave', () => play(a, false)); });
+    auto.forEach((a) => seen.observe(a));
+    work.slice(2).forEach((a) => { a.addEventListener('pointerenter', () => play(a, true)); a.addEventListener('pointerleave', () => play(a, false)); });
   } else {
     const io = new IntersectionObserver((es) => es.forEach((e) => play(e.target, e.isIntersecting)), { rootMargin: '-35% 0px -35% 0px' });
     work.forEach((a) => io.observe(a));

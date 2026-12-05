@@ -32,6 +32,11 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 24px 64px; }
 .pj-next:hover img { scale: 1.02; }
 .pj-next:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
 
+/* Book a call at the very bottom of every project page. */
+.pj-cta { display: grid; justify-items: center; gap: 12px; margin-top: 72px; padding: 56px 24px; border-radius: 24px; background: var(--hl); text-align: center; }
+.pj-cta h2 { margin: 0; max-width: 18ch; font-size: clamp(30px, 4vw, 52px); line-height: 1.05; letter-spacing: -0.04em; font-weight: 500; text-wrap: balance; }
+.pj-cta p { margin: 0 0 8px; max-width: 44ch; font-size: 17px; }
+
 @media (max-width: 700px) {
   main { padding: 0 14px 48px; }
   .pj-line { font-size: 17px; }

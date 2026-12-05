@@ -23,7 +23,7 @@ def count(p):
 # ---------- Home: Selected work list ----------
 cards = ''.join(
     f'<li><a href="projects/{p["slug"]}/"><span class="wk-img"><img src="{p["versions"][0]["hero"]}" alt="{e(p["name"])} concept site" '
-    f'width="1440" height="960" loading="lazy" decoding="async"><video src="portfolio/projects/{p["slug"]}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></span><span class="wk-cap"><b>{e(p["name"])}</b>'
+    f'width="1440" height="960" loading="lazy" decoding="async"><video src="portfolio/projects/{p["slug"]}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="wk-hint" aria-hidden="true">Hover to watch it scroll</span></span><span class="wk-cap"><b>{e(p["name"])}</b>'
     f'<span class="wk-line">{e(p["line"])}</span><span class="wk-meta">{e(p["field"])}{count(p)}</span></span></a></li>'
     for p in projects)
 home = (root / 'index.html').read_text()
@@ -76,6 +76,11 @@ for i, p in enumerate(projects):
       <span class="pj-next-name">{e(nxt["name"])} <span aria-hidden="true">→</span></span>
       <img src="../../{nxt["versions"][0]["hero"]}" alt="" width="1440" height="960" loading="lazy" decoding="async">
     </a>
+    <section class="pj-cta">
+      <h2>Want a site like this for your startup?</h2>
+      <p>Tell us what you need on a 30-minute call, and we'll send you a written quote.</p>
+      <a class="pill go pj-live" href="{BOOK}" target="_blank" rel="noopener">Book a call <span aria-hidden="true">↗</span></a>
+    </section>
   </main>
   <script type="module">
     // Versions swap in place: same frame, new picture, new live link.
