@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "www.tinbrik.com" }], "destination": "https://tinbrik.com/$1", "permanent": true }
+  ]
+}

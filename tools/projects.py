@@ -2,7 +2,7 @@
 
     python3 tools/projects.py
 
-Writes projects/<slug>/index.html for every project and replaces the block between
+Writes projects/<slug>/index.html for every project, sitemap.xml, and replaces the block between
 <!--work--> and <!--/work--> in index.html. Edit projects.json, then run this again.
 """
 import json
@@ -25,6 +25,16 @@ def scroll(slug):
     section while its animations play (1440x960). world.js loads it on first play and drives the time and bar."""
     return (f'<span class="pg" aria-hidden="true"><video data-src="portfolio/projects/{slug}.mp4" muted loop playsinline preload="none"></video>'
             '<span class="pg-ui"><span class="pg-play"></span><span class="pg-t">0:00</span><span class="pg-bar"><i></i></span></span></span>')
+
+
+def og(p):
+    """Link-preview picture for a project page: the top of its hero, 1200x630 JPEG (made once)."""
+    from PIL import Image
+    out = root / f'portfolio/projects/{p["slug"]}-og.jpg'
+    if not out.exists():
+        im = Image.open(root / p['versions'][0]['hero']).convert('RGB')
+        im.crop((0, 0, im.width, round(im.width * 630 / 1200))).resize((1200, 630), Image.LANCZOS).save(out, quality=82, optimize=True)
+    return f'portfolio/projects/{p["slug"]}-og.jpg'
 
 
 # ---------- Home: Selected work list ----------
@@ -54,6 +64,16 @@ for i, p in enumerate(projects):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(p["name"])} concept · Tinbrik</title>
   <meta name="description" content="A website concept for {e(p["name"])} by Tinbrik. {e(p["line"])}">
+  <link rel="canonical" href="https://tinbrik.com/projects/{p["slug"]}/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tinbrik">
+  <meta property="og:title" content="{e(p["name"])} concept · Tinbrik">
+  <meta property="og:description" content="A website concept for {e(p["name"])} by Tinbrik. {e(p["line"])}">
+  <meta property="og:url" content="https://tinbrik.com/projects/{p["slug"]}/">
+  <meta property="og:image" content="https://tinbrik.com/{og(p)}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
@@ -101,6 +121,7 @@ for i, p in enumerate(projects):
       document.querySelector('.pj-url').textContent = b.dataset.url.split('//')[1];
     }});
   </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
 '''
@@ -108,3 +129,8 @@ for i, p in enumerate(projects):
     out.mkdir(parents=True, exist_ok=True)
     (out / 'index.html').write_text(page)
 print(f'{len(projects)} project pages + the home list written')
+
+# ---------- sitemap.xml: home, legal pages, every project page ----------
+urls = ['/', '/privacy.html', '/terms.html'] + [f'/projects/{p["slug"]}/' for p in projects]
+(root / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                  + ''.join(f'  <url><loc>https://tinbrik.com{u}</loc></url>\n' for u in urls) + '</urlset>\n')
