@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delivr.ai concept · Tinbrik</title>
+  <meta name="description" content="A website concept for Delivr.ai by Tinbrik. Person-level intent on deterministic identity.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../project.css">
+</head>
+<body>
+  <header class="pj-nav">
+    <a class="pill" href="../../">tinbrik</a>
+    <nav><a class="pill" href="../../#work">all work</a><a class="pill go" href="https://calendly.com/tinbrik/30min" target="_blank" rel="noopener">book a call</a></nav>
+  </header>
+  <main>
+    <section class="pj-top">
+      <p class="pj-k">Concept · Sales intelligence</p>
+      <h1 class="pj-h">Delivr.ai</h1>
+      <p class="pj-line">Person-level intent on deterministic identity.</p>
+      <div class="pj-act"><a class="pill go pj-live" href="https://delivrai-v5-concept.vercel.app" target="_blank" rel="noopener">See it live <span aria-hidden="true">↗</span></a></div>
+    </section>
+    <figure class="pj-frame">
+      <div class="pj-bar" aria-hidden="true"><i></i><i></i><i></i><span class="pj-url">delivrai-v5-concept.vercel.app</span></div>
+      <img class="pj-full" src="../../portfolio/projects/delivr-ai-1-full.webp" width="1200" height="6000" alt="The Delivr.ai concept site, top to bottom" decoding="async">
+      <figcaption>A concept redesign made by Tinbrik. Delivr.ai did not commission it.</figcaption>
+    </figure>
+    <a class="pj-next" href="../hiretrue/">
+      <span class="pj-k">Next project</span>
+      <span class="pj-next-name">HireTrue <span aria-hidden="true">→</span></span>
+      <img src="../../portfolio/projects/hiretrue-1.webp" alt="" width="1440" height="960" loading="lazy" decoding="async">
+    </a>
+  </main>
+  <script type="module">
+    // Versions swap in place: same frame, new picture, new live link.
+    const tabs = document.querySelector('.pj-tabs');
+    tabs?.addEventListener('click', (ev) => {
+      const b = ev.target.closest('button'); if (!b) return;
+      tabs.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      const img = document.querySelector('.pj-full');
+      img.src = b.dataset.full; img.height = b.dataset.h;
+      document.querySelector('.pj-live').href = b.dataset.url;
+      document.querySelector('.pj-url').textContent = b.dataset.url.split('//')[1];
+    });
+  </script>
+</body>
+</html>

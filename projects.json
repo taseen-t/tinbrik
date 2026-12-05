@@ -1,0 +1,225 @@
+[
+ {
+  "slug": "claude-mem",
+  "name": "Claude-Mem",
+  "field": "AI developer tool",
+  "line": "We capture what your agents learn. Recall the decisions, discoveries and fixes you need, then carry that memory across your connected AI tools.",
+  "versions": [
+   {
+    "label": "Concept",
+    "url": "https://cmem-talha-concept.vercel.app",
+    "hero": "portfolio/projects/claude-mem-1.webp",
+    "full": "portfolio/projects/claude-mem-1-full.webp",
+    "h": 6000
+   }
+  ]
+ },
+ {
+  "slug": "prem",
+  "name": "Prem",
+  "field": "AI platform",
+  "line": "Prem delivers sovereign AI that is verifiable, private, and compounding.",
+  "versions": [
+   {
+    "label": "Painted meadow",
+    "url": "https://prem-talha-old-concept.vercel.app/painted-meadow",
+    "hero": "portfolio/projects/prem-1.webp",
+    "full": "portfolio/projects/prem-1-full.webp",
+    "h": 6000
+   },
+   {
+    "label": "Forest valley",
+    "url": "https://prem-talha-old-concept.vercel.app/forest-valley",
+    "hero": "portfolio/projects/prem-2.webp",
+    "full": "portfolio/projects/prem-2-full.webp",
+    "h": 6000
+   }
+  ]
+ },
+ {
+  "slug": "serverdirect",
+  "name": "ServerDirect",
+  "field": "Data centre hardware",
+  "line": "ServerDirect designs servers, storage, networking and liquid cooling with your team and builds it in Gouda.",
+  "versions": [
+   {
+    "label": "Concept",
+    "url": "https://serverdirect-v2-concept.vercel.app",
+    "hero": "portfolio/projects/serverdirect-1.webp",
+    "full": "portfolio/projects/serverdirect-1-full.webp",
+    "h": 6000
+   }
+  ]
+ },
+ {
+  "slug": "cratedb",
+  "name": "CrateDB",
+  "field": "Database",
+  "line": "A European distributed SQL database for sub-second queries on live operational data.",
+  "versions": [
+   {
+    "label": "Concept",
+    "url": "https://cratedb-v4-concept.vercel.app",
+    "hero": "portfolio/projects/cratedb-1.webp",
+    "full": "portfolio/projects/cratedb-1-full.webp",
+    "h": 6000
+   }
+  ]
+ },
+ {
+  "slug": "delivr-ai",
+  "name": "Delivr.ai",
+  "field": "Sales intelligence",
+  "line": "Person-level intent on deterministic identity.",
+  "versions": [
+   {
+    "label": "Concept",
+    "url": "https://delivrai-v5-concept.vercel.app",
+    "hero": "portfolio/projects/delivr-ai-1.webp",
+    "full": "portfolio/projects/delivr-ai-1-full.webp",
+    "h": 6000
+   }
+  ]
+ },
+ {
+  "slug": "hiretrue",
+  "name": "HireTrue",
+  "field": "Hiring",
+  "line": "Hiring assessments built on 50+ years of research. Know who will do well before the first shift.",
+  "versions": [
+   {
+    "label": "Concept",
+    "url": "https://hiretrue-v3-concept.vercel.app",
+    "hero": "portfolio/projects/hiretrue-1.webp",
+    "full": "portfolio/projects/hiretrue-1-full.webp",
+    "h": 6000
+   }
+  ]
+ },
+ {
+  "slug": "control-plane",
+  "name": "Control Plane",
+  "field": "Cloud platform",
+  "line": "Combine any cloud, neocloud, and bare metal into a virtual cloud with 99.999% uptime.",
+  "versions": [
+   {
+    "label": "Concept",
+    "url": "https://controlplane-com-v3-concept.vercel.app",
+    "hero": "portfolio/projects/control-plane-1.webp",
+    "full": "portfolio/projects/control-plane-1-full.webp",
+    "h": 6000
+   }
+  ]
+ },
+ {
+  "slug": "hacken",
+  "name": "Hacken",
+  "field": "Blockchain security",
+  "line": "End-to-end security and compliance for digital assets, from the white-hat hackers who started in 2017.",
+  "versions": [
+   {
+    "label": "Version 4",
+    "url": "https://hacken-v4-concept.vercel.app",
+    "hero": "portfolio/projects/hacken-1.webp",
+    "full": "portfolio/projects/hacken-1-full.webp",
+    "h": 6000
+   },
+   {
+    "label": "Version 2",
+    "url": "https://hacken-v2-concept.vercel.app",
+    "hero": "portfolio/projects/hacken-2.webp",
+    "full": "portfolio/projects/hacken-2-full.webp",
+    "h": 6000
+   }
+  ]
+ },
+ {
+  "slug": "zeroclick",
+  "name": "ZeroClick",
+  "field": "Agentic commerce",
+  "line": "The next visitor to your site will be an AI agent. Make them your next customer.",
+  "versions": [
+   {
+    "label": "Version 3",
+    "url": "https://zeroclick-v3-concept.vercel.app",
+    "hero": "portfolio/projects/zeroclick-1.webp",
+    "full": "portfolio/projects/zeroclick-1-full.webp",
+    "h": 6000
+   },
+   {
+    "label": "Version 2",
+    "url": "https://zeroclick-v2-concept.vercel.app",
+    "hero": "portfolio/projects/zeroclick-2.webp",
+    "full": "portfolio/projects/zeroclick-2-full.webp",
+    "h": 6000
+   },
+   {
+    "label": "Version 1",
+    "url": "https://zeroclick-concept.vercel.app",
+    "hero": "portfolio/projects/zeroclick-3.webp",
+    "full": "portfolio/projects/zeroclick-3-full.webp",
+    "h": 6000
+   }
+  ]
+ },
+ {
+  "slug": "extend-robotics",
+  "name": "Extend Robotics",
+  "field": "Robotics",
+  "line": "Extend Robotics trains robots through remote VR teleoperation and runs them on the job. Customers pay for completed work, not equipment.",
+  "versions": [
+   {
+    "label": "Concept",
+    "url": "https://extendrobotics-concept.vercel.app",
+    "hero": "portfolio/projects/extend-robotics-1.webp",
+    "full": "portfolio/projects/extend-robotics-1-full.webp",
+    "h": 6000
+   }
+  ]
+ },
+ {
+  "slug": "segwise",
+  "name": "Segwise",
+  "field": "Ad analytics",
+  "line": "Segwise tags every creative across 15+ ad networks, finds the patterns behind what wins, and makes the next batch.",
+  "versions": [
+   {
+    "label": "Concept",
+    "url": "https://segwise-concept.vercel.app",
+    "hero": "portfolio/projects/segwise-1.webp",
+    "full": "portfolio/projects/segwise-1-full.webp",
+    "h": 6000
+   }
+  ]
+ },
+ {
+  "slug": "keploy",
+  "name": "Keploy",
+  "field": "Developer tool",
+  "line": "AI writes code. Keploy catches what breaks.",
+  "versions": [
+   {
+    "label": "Hero",
+    "url": "https://keploy-concept.vercel.app",
+    "hero": "portfolio/projects/keploy-1.webp",
+    "full": "portfolio/projects/keploy-1-full.webp",
+    "h": 1591
+   }
+  ]
+ },
+ {
+  "slug": "algor",
+  "name": "Algor",
+  "field": "Study app",
+  "line": "Turn any lecture into maps, flashcards and quizzes.",
+  "versions": [
+   {
+    "label": "Hero",
+    "url": "https://algor-hero-concept.vercel.app",
+    "hero": "portfolio/projects/algor-1.webp",
+    "full": "portfolio/projects/algor-1-full.webp",
+    "h": 1997
+   }
+  ]
+ }
+]

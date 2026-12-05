@@ -11,9 +11,9 @@ const marked = (t) => { let k = 0, m = 0; return t.split(/(\[[^\]]+\])/).map((pa
 }).join(''); };
 
 // The full stop sits inside the last mark, so it never wraps onto a line of its own.
-const html = marked('We make [brands people remember] for [small, ambitious teams.]').replace('">remember<', '" data-serif>remember<');
+const html = marked('We design [websites people remember] for [AI and tech startups.]').replace('">remember<', '" data-serif>remember<');
 intro.innerHTML = `
   <h1 class="big">${html}</h1>
-  <p class="lead now">One small studio for your logo, your website and your packaging, from first sketch to launch.</p>
-  <div class="cta"><span class="book-slot" aria-hidden="true"></span><a class="see" href="#services">What we do <span aria-hidden="true">↓</span></a></div>`;
+  <p class="lead now">One small studio for your website, your brand and your product, from first sketch to launch.</p>
+  <div class="cta"><span class="book-slot" aria-hidden="true"></span><a class="see" href="#work">See our work <span aria-hidden="true">↓</span></a></div>`;
 stage.dataset.i = '';

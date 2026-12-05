@@ -58,8 +58,6 @@ function makeCard(item, spec) {
   const el = document.createElement('a');
   el.className = 'wc';
   el.href = item.url || '#';
-  const live = /^https?:/.test(el.href) && !el.href.startsWith(location.origin);
-  if (live) { el.target = '_blank'; el.rel = 'noopener'; }
   el.tabIndex = -1;
   el.draggable = false;
   el.style.width = spec.w + 'px';
@@ -90,7 +88,7 @@ function makeCard(item, spec) {
   el.addEventListener('pointerenter', (e) => {
     if (e.pointerType !== 'mouse') return;
     hovered = card;
-    chip.textContent = `${item.name} · ${live ? 'see it live ↗' : 'case study'}`;
+    chip.textContent = `${item.name} · case study`;
     chip.classList.add('on');
     moveChip(e);
   });

@@ -18,4 +18,8 @@ Then open http://localhost:8790.
 - `layouts.js`: tunnel and wave layouts for the hero wall.
 - `intro.js`, `button.js`: hero headline and the button label.
 
+## Projects
+
+The Selected work list and the pages in `projects/<slug>/` come from `projects.json`. Edit it, then run `python3 tools/projects.py`.
+
 Copy marked "Placeholder" still needs real content.
