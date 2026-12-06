@@ -11,7 +11,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const $ = (s, r = document) => r.querySelector(s);
 const hero = $('.hero'), stage = $('.stage'), world = $('.world'), intro = $('.intro'), book = $('.book');
-const casesEl = $('.cases'), hint = $('.hint');
+const casesEl = $('.cases');
 const nav = $('.nav'), floatBtn = $('.float'), pauseBtn = $('.pause'), footer = $('.foot');
 const wall = JSON.parse($('#wall').textContent);
 const freeIntro = 'i' in stage.dataset; // intro.js variant: CSS lays it out, reads --r / .opened
@@ -150,7 +150,7 @@ stage.addEventListener('pointermove', (e) => {
   lastMove = performance.now();
   if (hovered) moveChip(e);
   dot.style.translate = `${e.clientX}px ${e.clientY}px`;
-  dot.classList.toggle('on', q < 0.05 && !e.target.closest('.book, .pause, .hint'));
+  dot.classList.toggle('on', q < 0.05 && !e.target.closest('.book, .pause'));
 });
 const pointerGone = () => { pointerIn = false; edgeSpin = 0; chip.classList.remove('on'); dot.classList.remove('on'); };
 stage.addEventListener('pointerleave', pointerGone);
@@ -221,26 +221,24 @@ document.querySelectorAll('[data-reveal]').forEach((el) => revealIO.observe(el))
 
 
 // Scroll-through: a card's site recording plays like a video (see .pg in style.css). The clip loads on first play;
-// hover starts it from the top, cards playing on their own resume. While it plays, the bar and time follow it.
-const clock2 = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+// hover starts it from the top, cards playing on their own resume. The corner button (.pg-pp) pauses it and keeps it
+// paused (.held) until pressed again, even while the card stays on screen.
 function scrollThrough(card, on, fromTop) {
   const v = card.querySelector('.pg video');
-  if (!v) return;
+  if (!v || card.classList.contains('held')) return;
   if (!on) { v.pause(); return card.classList.remove('playing'); }
   if (!v.src) { v.src = v.dataset.src; v.preload = 'auto'; }
   if (fromTop) v.currentTime = 0;
-  v.play().then(() => {
-    card.classList.add('playing');
-    const bar = card.querySelector('.pg-bar i'), t = card.querySelector('.pg-t');
-    const tick = () => {
-      if (v.paused) return;
-      bar.style.setProperty('--p', (v.currentTime / v.duration || 0).toFixed(4));
-      t.textContent = `${clock2(v.currentTime)} / ${clock2(v.duration || 0)}`;
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }).catch(() => {});
+  v.play().then(() => card.classList.add('playing')).catch(() => {});
 }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.pg-pp');
+  if (!b) return;
+  e.preventDefault(); e.stopPropagation(); // the button sits inside the card's link
+  const card = b.closest('a, .sv-c'), v = card.querySelector('.pg video'), held = card.classList.toggle('held');
+  b.title = held ? 'Play' : 'Pause';
+  if (held) v.pause(); else v.play().catch(() => {});
+});
 
 // Service cards play their scroll-through while hovered. Not with reduced motion.
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -298,7 +296,7 @@ if (!reduce) for (const b of document.querySelectorAll('.hw .pill')) {
 // ---------- Tab title while away ----------
 const title = document.title;
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { document.title = "👋 come back, we miss you"; return; }
+  if (document.hidden) { document.title = "👀 your website's still here…"; return; }
   document.title = title;
   if (reduce) return;
   document.documentElement.classList.remove('oven');
@@ -468,7 +466,6 @@ function drawIntro(life) {
   casesEl.style.pointerEvents = reveal > 0.5 ? 'auto' : 'none';
   if ((reveal > 0.5) === casesEl.inert) casesEl.inert = reveal <= 0.5;
 
-  hint.style.opacity = life > 1.8 && q < 0.04 ? '1' : '0';
 }
 
 requestAnimationFrame(frame);

@@ -28,9 +28,9 @@ def count(p):
 
 def scroll(slug):
     """The card's scroll-through: portfolio/projects/<slug>.mp4, a 60 fps recording of the live site that stops at each
-    section while its animations play (1440x960). world.js loads it on first play and drives the time and bar."""
+    section while its animations play (1440x960). world.js loads it on first play; the corner button pauses and plays it."""
     return (f'<span class="pg" aria-hidden="true"><video data-src="portfolio/projects/{slug}.mp4" muted loop playsinline preload="none"></video>'
-            '<span class="pg-ui"><span class="pg-play"></span><span class="pg-t">0:00</span><span class="pg-bar"><i></i></span></span></span>')
+            '<span class="pg-pp" title="Pause"></span></span>')
 
 
 def og(p):

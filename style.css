@@ -94,13 +94,20 @@ html.oven body::after {
   transition: opacity .2s ease-in, translate .2s ease-in, visibility 0s .2s;
 }
 .nav[data-state="away"] .pill { pointer-events: none; }
-.nav[data-state="stuck"] .pill:not(.go) {
-  box-shadow: 0 0 0 1px #1111110f, 0 6px 16px -10px #11111159;
-}
 @media (width <= 640px) {
   .nav-links .more { display: none; }
   .nav[data-state="top"] { opacity: 0; visibility: hidden; translate: 0 -12px; }
 }
+
+/* Mix navbar (Taseen picked, 6 Dec): one white floating bar (no band behind it), Inter wordmark left (no icon),
+   quiet text links centred, "book a call" as plain text on the right (the hero's Book a call stays the one strong button). */
+.nav { left: 10px; right: 10px; height: 52px; padding: 0 10px 0 14px; border-radius: 14px; background: var(--bg); box-shadow: 0 0 0 1px #1111110f, 0 10px 24px -16px #1111114d; pointer-events: auto; }
+.nav .pill { height: 32px; background: none; }
+.nav .pill:hover, .nav .pill.go:hover { background: var(--pill); }
+.nav .brand { font-size: 16px; font-weight: 500; }
+.nav .nav-links { flex: 1; align-items: center; justify-content: center; gap: 10px; }
+.nav .nav-links > .pill:first-child { margin-left: auto; }
+.nav .pill.go { margin-left: auto; color: var(--ink); font-weight: 500; }
 @media (width <= 360px) { .nav-links .pill:not(.go) { display: none; } }
 
 /* ---------- Floating "Book a call" ---------- */
@@ -142,6 +149,8 @@ html.oven body::after {
   transition: transform .3s var(--ease-out);
 }
 .wc:hover img, .wc:hover video { transform: scale(1.04); }
+/* Prop tiles: one piece cut from a concept site (its own rounded shape, no card behind it) */
+.wc-prop { background: none; }
 /* Pattern wall tiles */
 .wc-pattern { background-color: var(--bg); }
 .wc-pattern[data-p="dots"] { background-image: radial-gradient(var(--fg) 22%, transparent 24%); background-size: 26px 26px; }
@@ -199,17 +208,6 @@ html.oven body::after {
 .book:active { scale: .97; }
 
 
-/* Scroll cue: a tiny label over a thin line with a dot running down it. */
-.hint {
-  position: absolute; z-index: 6; bottom: 22px; left: 50%;
-  display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 0; padding: 12px 12px 10px; border-radius: 999px; background: var(--bg); box-shadow: 0 0 0 1px #11111114;
-  color: var(--ink); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
-  transform: translate(-50%); pointer-events: none; opacity: 0; transition: opacity .3s ease-out;
-}
-.hint i { position: relative; width: 1px; height: 36px; overflow: hidden; background: #11111126; }
-.hint i::after { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 14px; background: var(--ink); animation: cue 1.8s var(--ease-out) infinite; }
-@keyframes cue { from { translate: 0 -14px; } to { translate: 0 36px; } }
-:root[data-paused] .hint i::after { animation-play-state: paused; }
 
 /* ---------- Clients: Instrument's ruled row + Stuudio's sliding logos ---------- */
 .cases {
@@ -407,7 +405,6 @@ details[open] .hw-x::after { rotate: 0deg; }
   .pause { display: none; }
   .wzoom, .wc img, .chip { transition: none; }
   .cl-track { animation: none; }
-  .hint i::after { animation: none; translate: 0 15px; }
   .nav, .nav[data-state] { translate: none; }
 }
 
@@ -491,10 +488,10 @@ details[open] .hw-x::after { rotate: 0deg; }
 .pg { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity .35s; background: #fff; }
 .playing .pg { opacity: 1; }
 .pg > video { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.pg-ui { position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 10px; padding: 28px 14px 12px; background: linear-gradient(#0000, #00000073); color: #fff; font: 500 12px/1 ui-monospace, Menlo, monospace; }
-.pg-play { position: relative; flex: none; width: 10px; height: 12px; }
-.pg-play::before, .pg-play::after { content: ""; position: absolute; top: 0; width: 3px; height: 12px; border-radius: 1px; background: #fff; } /* pause bars while it plays */
-.pg-play::before { left: 0; } .pg-play::after { right: 0; }
-.pg-bar { flex: 1; height: 3px; border-radius: 3px; background: #ffffff4d; overflow: hidden; }
-.pg-bar i { display: block; height: 100%; background: var(--hl, #ffe36e); transform-origin: left; transform: scaleX(var(--p, 0)); }
+.pg-pp { position: absolute; right: 12px; bottom: 12px; width: 32px; height: 32px; border-radius: 50%; background: #111111a6; backdrop-filter: blur(6px); cursor: pointer; opacity: .85; transition: opacity .2s, scale .2s; }
+.pg-pp:hover { opacity: 1; scale: 1.08; }
+.pg-pp::before, .pg-pp::after { content: ""; position: absolute; top: 10px; width: 3px; height: 12px; border-radius: 1px; background: #fff; } /* pause bars while it plays */
+.pg-pp::before { left: 12px; } .pg-pp::after { right: 12px; }
+.held .pg-pp::after { display: none; }
+.held .pg-pp::before { left: 12px; top: 10px; width: 0; height: 0; border-radius: 0; background: none; border-style: solid; border-width: 6px 0 6px 10px; border-color: #0000 #0000 #0000 #fff; } /* play triangle once paused */
 @media (prefers-reduced-motion: reduce) { .pg { display: none; } }

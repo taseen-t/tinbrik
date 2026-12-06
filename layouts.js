@@ -6,6 +6,9 @@
 const RAD = Math.PI / 180;
 const wrap = (v, len) => ((v % len) + len) % len;
 const hash = (n) => { const s = Math.sin(n * 91.345) * 47453.5453; return s - Math.floor(s); };
+// Step through the items by a prime they don't divide by, so every item shows (a step of 5 with 30 items
+// showed only 6, mostly the purple Claude-Mem card).
+const step = (len) => [7, 11, 13].find((p) => len % p) ?? 1;
 const COLS = [1, 0.7, 1.5, 0.9, 1.2, 0.75, 1.8, 1.05, 0.8, 1.35]; // column widths, × G.W
 
 export const wave = {
@@ -16,8 +19,7 @@ export const wave = {
       const w = Math.round(G.W * COLS[c % COLS.length]), col = [];
       let y = 0;
       while (y < len) {
-        // Stride 5 must share no factor with the item count, or only a few items ever show.
-        const item = (n++ * 5) % G.items.length, h = Math.round(w / G.items[item].ratio);
+        const item = (n++ * step(G.items.length)) % G.items.length, h = Math.round(w / G.items[item].ratio);
         col.push({ w, h, x: x + w / 2, y: y + h / 2, item });
         y += h + gap;
       }
@@ -49,7 +51,7 @@ export const tunnel = {
     let n = 0;
     for (let r = 0; r < SLOTS; r++) {
       for (let i = 0; i < PER; i++) {
-        const item = (n * 5) % G.items.length, w = Math.round(G.W * 0.9 * COLS[n % COLS.length]);
+        const item = (n * step(G.items.length)) % G.items.length, w = Math.round(G.W * 0.9 * COLS[n % COLS.length]);
         out.push({ w, h: Math.round(w / G.items[item].ratio), a: (i / PER) * 360 + r * 37 + hash(n) * 14, z0: r * D, len: SLOTS * D, ring: r, item });
         n++;
       }
