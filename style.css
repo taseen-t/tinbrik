@@ -297,14 +297,15 @@ details[open] .sv-plus::after { rotate: 0deg; }
 /* Our specialties: copied from Athletics (Taseen's Pinterest pick 16, 6 Dec). Dark panel, four huge light serif lines
    lettered A-D; the line nearest the middle of the screen (or under the mouse) turns white and its services pop out
    around it as coloured pills (world.js sets .on). Then "How we do it". */
-.sp { margin: 12svh 0 0; padding: 7svh 34px 12svh; border-radius: 28px; background: #1c1c1c; color: #fff; overflow: clip; }
+.sp { margin: 12svh 0 0; padding: 7svh 34px 12svh; border-radius: 28px; background: var(--ink); color: #fff; overflow: clip; }
 .sp-k { margin: 0; font-size: 17px; }
 .sp-list { margin: 9svh 0 14svh; padding: 0; list-style: none; }
-.sp-i { position: relative; display: grid; grid-template-columns: 130px 1fr; align-items: baseline; font: 300 clamp(48px, 8.6vw, 148px)/1.02 Newsreader, Georgia, serif; letter-spacing: -0.035em; color: #8e8e8e; cursor: default; transition: color .35s; }
+.sp-i { position: relative; display: grid; grid-template-columns: 130px 1fr; align-items: baseline; font: 300 clamp(48px, 8.6vw, 148px)/1.02 Newsreader, Georgia, serif; letter-spacing: -0.035em; color: #ffffff4d; cursor: default; transition: color .35s; }
 .sp-l { font: 400 22px/1 Inter, system-ui, sans-serif; letter-spacing: 0; color: #fff; }
 .sp-i.on { color: #fff; }
+.sp-big em { font-style: normal; background: linear-gradient(transparent 86%, var(--hl) 86%); }
 .sp-tags { position: absolute; inset: 0 0 0 130px; pointer-events: none; font: 400 clamp(13px, 1.2vw, 18px)/1 Inter, system-ui, sans-serif; letter-spacing: 0; }
-.sp-tags b { position: absolute; left: var(--x); top: calc(50% + var(--y)); padding: .9em 1.35em; border-radius: 999px; background: var(--c); color: #1c1c1c; font-weight: 400; white-space: nowrap; opacity: 0; transform: translateY(-50%) scale(.4) rotate(0deg); transition: opacity .25s, transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+.sp-tags b { position: absolute; left: var(--x); top: calc(50% + var(--y)); padding: .9em 1.35em; border-radius: 999px; background: var(--c); color: var(--ink); font-weight: 500; white-space: nowrap; opacity: 0; transform: translateY(-50%) scale(.4) rotate(0deg); transition: opacity .25s, transform .5s cubic-bezier(.3, 1.6, .5, 1); }
 .sp-i.on .sp-tags b { opacity: 1; transform: translateY(-50%) scale(1) rotate(var(--r)); transition-delay: calc(var(--i) * 60ms); }
 .sp-how { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px 8vw; align-items: start; }
 .sp-how .sp-k { grid-column: 1 / -1; }
