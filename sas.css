@@ -1,0 +1,56 @@
+/* TEMP (localhost only): 5 styles of "Everything we do" for Taseen to pick. On his pick, fold the winner into style.css
+   and delete sas.css, sas.js and the TEMP script line in index.html. 1 = the base in style.css (Buzz). */
+
+/* Shared for the non-sliding styles: no pin, normal flow. */
+[data-sa="2"] .sa-pin, [data-sa="3"] .sa-pin, [data-sa="5"] .sa-pin { position: static; height: auto; display: block; overflow: visible; }
+[data-sa="2"] .sa-row, [data-sa="3"] .sa-row, [data-sa="5"] .sa-row { width: auto; transform: none !important; }
+
+/* 2 Stack: grey cards, each sticks a little lower than the last so they pile up as you scroll. */
+[data-sa="2"] .sa-row { display: block; padding: 0 24px; }
+[data-sa="2"] .sa-lead { margin-bottom: 8svh; max-width: 760px; }
+[data-sa="2"] .sa-card { position: sticky; top: calc(90px + var(--n) * 22px); display: grid; grid-template-columns: 1fr 1fr; gap: 24px; min-height: 42svh; margin-bottom: 6svh; padding: 40px; border: 0; border-radius: 28px; background: var(--surface); box-shadow: 0 -12px 40px -20px #1111112e; }
+[data-sa="2"] .sa-card h3 { font-size: clamp(40px, 5vw, 80px); }
+[data-sa="2"] .sa-card ul { align-self: end; font-size: 22px; }
+
+/* 3 Big list: huge names in rows, the list sits on the right; each row's name slides up into view. */
+[data-sa="3"] .sa-row { display: block; padding: 0 24px; }
+[data-sa="3"] .sa-lead { margin-bottom: 6svh; max-width: 760px; }
+[data-sa="3"] .sa-card { display: grid; grid-template-columns: 1.4fr 1fr; align-items: end; gap: 24px; padding: 4svh 0; border: 0; border-top: 1px solid var(--ink); border-radius: 0; }
+[data-sa="3"] .sa-card:last-child { border-bottom: 1px solid var(--ink); }
+[data-sa="3"] .sa-card h3 { margin: 0; padding-bottom: .12em; font-size: clamp(48px, 8vw, 132px); letter-spacing: -0.05em; line-height: .9; overflow: hidden; }
+[data-sa="3"] .sa-card h3 span { display: block; transform: translateY(105%); transition: transform .8s var(--ease-out, cubic-bezier(.2,.7,.2,1)); }
+[data-sa="3"] .sa-card.in h3 span { transform: none; }
+[data-sa="3"] .sa-card ul { flex-direction: row; flex-wrap: wrap; gap: 6px 18px; }
+
+/* 4 Dark: black panel, white type, outlined cards that slide sideways (like 1); a card turns yellow under the mouse. */
+[data-sa="4"] .sa-pin { background: var(--ink); color: #fff; border-radius: 28px; margin: 0 12px; }
+[data-sa="4"] .sa-card { border-color: #ffffff40; transition: background .3s, color .3s, border-color .3s, opacity .3s; }
+[data-sa="4"] .sa-card:hover { background: var(--hl); color: var(--ink); border-color: var(--hl); }
+[data-sa="4"] .sa-small { color: #ffffffb3; }
+
+/* 5 Columns: four ruled columns under the big line; items fade in one after another. */
+[data-sa="5"] .sa-row { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 24px; gap: 0; }
+[data-sa="5"] .sa-lead { grid-column: 1 / -1; flex-direction: row; align-items: end; margin-bottom: 8svh; }
+[data-sa="5"] .sa-big { max-width: 16ch; }
+[data-sa="5"] .sa-card { padding: 0 24px 0; border: 0; border-left: 1px solid var(--ink); border-radius: 0; }
+[data-sa="5"] .sa-card h3 { display: inline; background: linear-gradient(transparent 62%, var(--hl) 62%); }
+[data-sa="5"] .sa-card ul { margin-top: 26px; }
+[data-sa="5"] .sa-card li { opacity: 0; transform: translateY(10px); transition: opacity .5s, transform .5s; transition-delay: calc(var(--i) * 70ms); }
+[data-sa="5"] .sa-card.in li { opacity: 1; transform: none; }
+
+@media (width <= 760px) {
+  [data-sa="2"] .sa-row, [data-sa="3"] .sa-row { padding: 0; overflow: visible; margin: 0; }
+  [data-sa="2"] .sa-card { grid-template-columns: 1fr; min-height: 0; padding: 28px; top: calc(80px + var(--n) * 14px); }
+  [data-sa="3"] .sa-card { grid-template-columns: 1fr; }
+  [data-sa="4"] .sa-pin { margin: 0 -4px; padding: 28px 0; }
+  [data-sa="5"] .sa-row { grid-template-columns: 1fr 1fr; gap: 32px 0; overflow: visible; margin: 0; padding: 0; }
+  [data-sa="5"] .sa-lead { flex-direction: column; align-items: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-sa="3"] .sa-card h3 span, [data-sa="5"] .sa-card li { transform: none; opacity: 1; transition: none; }
+}
+
+/* The switcher itself. */
+.sas { position: fixed; right: 16px; bottom: 16px; z-index: 99; display: flex; gap: 4px; padding: 6px; border-radius: 999px; background: #111; font: 600 13px/1 Inter, system-ui, sans-serif; }
+.sas button { width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; }
+.sas button[aria-pressed="true"] { background: var(--hl); color: #111; }

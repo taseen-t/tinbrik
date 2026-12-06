@@ -470,9 +470,25 @@ function drawIntro(life) {
 
 requestAnimationFrame(frame);
 
-// Everything we do (Clay layout): each panel's site video loads when it comes near and plays only while on screen.
-document.querySelectorAll('.sa-pic video').forEach((v) => new IntersectionObserver(([e]) => {
-  if (!e.isIntersecting) return v.pause();
-  if (!v.src) v.src = v.dataset.src;
-  if (!still()) v.play().catch(() => {});
-}, { rootMargin: '200px' }).observe(v));
+// Everything we do (Buzz layout): on wide screens the row slides left as the pinned section is scrolled through.
+const saTrack = document.querySelector('.sa-track');
+if (saTrack) {
+  const pin = saTrack.querySelector('.sa-pin'), row = saTrack.querySelector('.sa-row'), cards = [...row.querySelectorAll('.sa-card')];
+  const wide = matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)');
+  let span = 0;
+  const slide = () => {
+    const x = span ? Math.min(span, Math.max(0, -saTrack.getBoundingClientRect().top)) : 0;
+    row.style.transform = span ? `translateX(${-x}px)` : '';
+    cards.forEach((c) => c.classList.toggle('far', !!span && c.getBoundingClientRect().left > innerWidth - c.offsetWidth * 0.5));
+  };
+  const size = () => {
+    row.style.transform = '';
+    span = wide.matches && getComputedStyle(pin).position === 'sticky' ? Math.max(0, row.getBoundingClientRect().right - innerWidth) : 0;
+    saTrack.style.height = span ? `calc(100svh + ${span}px)` : '';
+    slide();
+  };
+  addEventListener('scroll', slide, { passive: true });
+  addEventListener('resize', size);
+  wide.addEventListener('change', size);
+  size();
+}

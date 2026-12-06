@@ -293,20 +293,20 @@ details[open] .sv-plus::after { rotate: 0deg; }
 /* Under the services: "prices on request" strip, then the FAQ (no price list: people ask for a quote). */
 /* Everything we do: Buzz Interactive's service groups (Taseen, 6 Dec), in our rows and chips. */
 .sa { margin-top: 12svh; }
-.sa-list, .sa-steps { margin: 0 0 12svh; padding: 0; list-style: none; }
-/* Clay-style blocks (clay.global/services, Taseen's pick 6 Dec): text and a bold list on one side, a colour panel that runs
-   to the screen edge on the other, with the work playing in front of it. Sides swap every block. */
-.sa-b { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 8vw; align-items: center; padding: 8svh 0; }
-.sa-t { display: flex; flex-direction: column; gap: 18px; max-width: 460px; padding-left: 24px; }
-.sa-b:nth-child(even) .sa-t { order: 2; padding-left: 0; }
-.sa-t h3 { margin: 0; font-size: clamp(36px, 3.6vw, 52px); font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
-.sa-t p { margin: 0; font-size: 17px; line-height: 1.5; }
-.sa-sub { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; font-weight: 600; font-size: 15px; }
-.sa-pic { position: relative; margin: 0 -24px 0 0; aspect-ratio: 6 / 5; background: var(--bg); overflow: hidden; }
-.sa-b:nth-child(even) .sa-pic { margin: 0 0 0 -24px; }
-.sa-pic video { position: absolute; top: 15%; left: 12%; width: 96%; border-radius: 12px; box-shadow: 0 30px 70px -30px #11111173, 0 0 0 1px #1111110f; background: #fff; }
-.sa-b:nth-child(even) .sa-pic video { left: auto; right: 12%; }
-.sa-pic img { position: absolute; inset: 4% 0 0; width: 100%; height: 96%; object-fit: contain; object-position: center bottom; }
+.sa-steps { margin: 0; padding: 0; list-style: none; }
+/* Buzz Interactive's services row (buzzinteractive.co, Taseen 6 Dec: "only the text"): a big line, then outlined cards
+   with a title and a plain list. On wide screens the section pins and the row slides sideways as you scroll (world.js);
+   cards still off to the right are faded. Phones swipe the row instead. */
+.sa-track { position: relative; margin: 0 0 12svh; }
+.sa-pin { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; overflow: hidden; }
+.sa-row { display: flex; align-items: stretch; gap: 32px; width: max-content; padding: 0 24px; will-change: transform; }
+.sa-lead { flex: 0 0 min(560px, 40vw); display: flex; flex-direction: column; gap: 28px; align-self: stretch; justify-content: space-between; }
+.sa-big { margin: 0; font-size: clamp(36px, 3.8vw, 58px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.05; text-wrap: balance; }
+.sa-small { margin: 0; max-width: 30ch; font-size: 16px; line-height: 1.6; }
+.sa-card { flex: 0 0 clamp(280px, 26vw, 400px); padding: 26px 26px 30px; border: 1px solid var(--ink); border-radius: 20px; transition: opacity .3s; }
+.sa-card h3 { margin: 0 0 22px; font-size: clamp(26px, 2.4vw, 36px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.1; }
+.sa-card ul { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 18px; font-weight: 300; }
+.sa-card.far { opacity: .3; }
 .sa-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 0; }
 .sa-steps li { display: flex; flex-direction: column; gap: 6px; padding: 22px; border-radius: 14px; background: var(--surface); }
 .sa-steps b { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
@@ -411,15 +411,18 @@ details[open] .hw-x::after { rotate: 0deg; }
   .sv-top { margin-left: 0; }
   .sv-list { grid-template-columns: 1fr; }
   .sv-c:nth-child(2) { margin-top: 0; }
-  .sa-b { grid-template-columns: 1fr; gap: 28px; padding: 40px 0; }
-  .sa-t, .sa-b:nth-child(even) .sa-t { order: 0; padding: 0; }
-  .sa-pic, .sa-b:nth-child(even) .sa-pic { margin: 0 -16px; }
+  .sa-pin { position: static; height: auto; display: block; overflow: visible; }
+  .sa-row { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 8px 16px 16px; align-items: stretch; scrollbar-width: none; transform: none !important; }
+  .sa-lead { flex-basis: 82vw; scroll-snap-align: start; }
+  .sa-card { flex-basis: 78vw; scroll-snap-align: start; }
   .sa-steps { grid-template-columns: 1fr 1fr; }
   .foot { padding-inline: 16px; }
   .ft-cols { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .sa-pin { position: static; height: auto; overflow: visible; padding: 8svh 0; }
+  .sa-row { flex-wrap: wrap; }
   .sv-c details { transform: none; }
   .hw-faq details[open] p { animation: none; }
   .hw-h em { transition: none; }
