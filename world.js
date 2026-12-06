@@ -469,3 +469,10 @@ function drawIntro(life) {
 }
 
 requestAnimationFrame(frame);
+
+// Everything we do (Clay layout): each panel's site video loads when it comes near and plays only while on screen.
+document.querySelectorAll('.sa-pic video').forEach((v) => new IntersectionObserver(([e]) => {
+  if (!e.isIntersecting) return v.pause();
+  if (!v.src) v.src = v.dataset.src;
+  if (!still()) v.play().catch(() => {});
+}, { rootMargin: '200px' }).observe(v));
