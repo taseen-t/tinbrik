@@ -26,10 +26,10 @@ def count(p):
     return f' · {n} versions' if n > 1 else ' · Hero section' if label == 'Hero' else ''
 
 
-def scroll(slug):
+def scroll(slug, poster):
     """The card's scroll-through: portfolio/projects/<slug>.mp4, a 60 fps recording of the live site that stops at each
-    section while its animations play (1440x960). world.js loads it on first play; the corner button pauses and plays it."""
-    return (f'<span class="pg" aria-hidden="true"><video data-src="portfolio/projects/{slug}.mp4" muted loop playsinline preload="none"></video>'
+    section while its animations play (1440 wide). The hero image is its poster, so a dark first frame never shows as a black card. world.js loads it on first play; the corner button pauses and plays it."""
+    return (f'<span class="pg" aria-hidden="true"><video data-src="portfolio/projects/{slug}.mp4" poster="{poster}" muted loop playsinline preload="none"></video>'
             '<span class="pg-pp" title="Pause"></span></span>')
 
 
@@ -46,7 +46,7 @@ def og(p):
 # ---------- Home: Selected work list ----------
 cards = ''.join(
     f'<li><a href="projects/{p["slug"]}/"><span class="wk-img"><img src="{p["versions"][0]["hero"]}" alt="{e(p["name"])} website concept ({e(kind(p))})" '
-    f'width="1440" height="960" loading="lazy" decoding="async">{scroll(p["slug"])}</span><span class="wk-cap"><b>{e(p["name"])}</b>'
+    f'width="1440" height="960" loading="lazy" decoding="async">{scroll(p["slug"], p["versions"][0]["hero"])}</span><span class="wk-cap"><b>{e(p["name"])}</b>'
     f'<span class="wk-line">{e(p["line"])}</span><span class="wk-meta">{e(p["field"])}{count(p)}</span></span></a></li>'
     for p in projects)
 home = (root / 'index.html').read_text()
