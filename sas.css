@@ -1,56 +1,73 @@
-/* TEMP (localhost only): 5 styles of "Everything we do" for Taseen to pick. On his pick, fold the winner into style.css
-   and delete sas.css, sas.js and the TEMP script line in index.html. 1 = the base in style.css (Buzz). */
+/* TEMP (localhost only): 16 (Athletics) + 5 variations of "Our specialties", switched with ?s=1..6.
+   1 = the base in style.css. On Taseen's pick: fold the winner into style.css/world.js, delete sas.css, sas.js
+   and the TEMP script line in index.html. */
 
-/* Shared for the non-sliding styles: no pin, normal flow. */
-[data-sa="2"] .sa-pin, [data-sa="3"] .sa-pin, [data-sa="5"] .sa-pin { position: static; height: auto; display: block; overflow: visible; }
-[data-sa="2"] .sa-row, [data-sa="3"] .sa-row, [data-sa="5"] .sa-row { width: auto; transform: none !important; }
+/* 2 Editorial light: cream page, faint ink lines; the lit line turns italic with a yellow marker and its list
+   slides in on the right. */
+[data-sa="2"] .sp { background: #f4f1ea; color: #111; }
+[data-sa="2"] .sp-l { color: #111; }
+[data-sa="2"] .sp-i { color: #11111033; }
+[data-sa="2"] .sp-i.on { color: #111; }
+[data-sa="2"] .sp-i.on .sp-w { font-family: "Instrument Serif", Georgia, serif; font-style: italic; }
+[data-sa="2"] .sp-w { justify-self: start; background: linear-gradient(transparent 70%, var(--hl) 70%) no-repeat 0 0 / 0% 100%; transition: background-size .6s var(--ease-out); }
+[data-sa="2"] .sp-i.on .sp-w { background-size: 100% 100%; }
+[data-sa="2"] .sp-tags { inset: 0 0 0 auto; width: 220px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+[data-sa="2"] .sp-tags b { position: static; padding: 0; background: none; color: #111; font-size: 15px; text-align: right; transform: translateX(24px); }
+[data-sa="2"] .sp-i.on .sp-tags b { transform: none; }
 
-/* 2 Stack: grey cards, each sticks a little lower than the last so they pile up as you scroll. */
-[data-sa="2"] .sa-row { display: block; padding: 0 24px; }
-[data-sa="2"] .sa-lead { margin-bottom: 8svh; max-width: 760px; }
-[data-sa="2"] .sa-card { position: sticky; top: calc(90px + var(--n) * 22px); display: grid; grid-template-columns: 1fr 1fr; gap: 24px; min-height: 42svh; margin-bottom: 6svh; padding: 40px; border: 0; border-radius: 28px; background: var(--surface); box-shadow: 0 -12px 40px -20px #1111112e; }
-[data-sa="2"] .sa-card h3 { font-size: clamp(40px, 5vw, 80px); }
-[data-sa="2"] .sa-card ul { align-self: end; font-size: 22px; }
+/* 3 Outline: white, huge capital sans letters drawn as outlines; the lit line fills in from the left; black pills. */
+[data-sa="3"] .sp { background: #fff; color: #111; box-shadow: inset 0 0 0 1px #11111122; }
+[data-sa="3"] .sp-l { color: #111; }
+[data-sa="3"] .sp-i { font: 700 clamp(44px, 8vw, 136px)/1.02 Inter, system-ui, sans-serif; letter-spacing: -0.05em; text-transform: uppercase; color: transparent; }
+[data-sa="3"] .sp-w { -webkit-text-stroke: 1.5px #111; background: linear-gradient(90deg, #111 50%, transparent 50%) 100% 0 / 200% 100% no-repeat; -webkit-background-clip: text; background-clip: text; transition: background-position .7s var(--ease-out); }
+[data-sa="3"] .sp-i.on .sp-w { background-position: 0 0; }
+[data-sa="3"] .sp-tags { text-transform: none; letter-spacing: 0; }
+[data-sa="3"] .sp-tags b { background: #111; color: #fff; }
+[data-sa="3"] .sp-tags b:nth-child(2n) { background: var(--hl); color: #111; }
 
-/* 3 Big list: huge names in rows, the list sits on the right; each row's name slides up into view. */
-[data-sa="3"] .sa-row { display: block; padding: 0 24px; }
-[data-sa="3"] .sa-lead { margin-bottom: 6svh; max-width: 760px; }
-[data-sa="3"] .sa-card { display: grid; grid-template-columns: 1.4fr 1fr; align-items: end; gap: 24px; padding: 4svh 0; border: 0; border-top: 1px solid var(--ink); border-radius: 0; }
-[data-sa="3"] .sa-card:last-child { border-bottom: 1px solid var(--ink); }
-[data-sa="3"] .sa-card h3 { margin: 0; padding-bottom: .12em; font-size: clamp(48px, 8vw, 132px); letter-spacing: -0.05em; line-height: .9; overflow: hidden; }
-[data-sa="3"] .sa-card h3 span { display: block; transform: translateY(105%); transition: transform .8s var(--ease-out, cubic-bezier(.2,.7,.2,1)); }
-[data-sa="3"] .sa-card.in h3 span { transform: none; }
-[data-sa="3"] .sa-card ul { flex-direction: row; flex-wrap: wrap; gap: 6px 18px; }
+/* 4 Marquee: every line runs sideways with its services between the words; rows go opposite ways and the lit row
+   turns white on black. */
+[data-sa="4"] .sp { background: #fff; color: #111; box-shadow: inset 0 0 0 1px #11111122; }
+[data-sa="4"] .sp-list { margin-left: -34px; margin-right: -34px; }
+[data-sa="4"] .sp-i { display: flex; align-items: center; overflow: hidden; padding: 1.2svh 0; border-top: 1px solid #11111122; color: #111; font-size: clamp(44px, 7vw, 120px); transition: background .35s, color .35s; }
+[data-sa="4"] .sp-i:last-child { border-bottom: 1px solid #11111122; }
+[data-sa="4"] .sp-i.on { background: #111; color: #fff; }
+[data-sa="4"] .sp-l, [data-sa="4"] .sp-w, [data-sa="4"] .sp-tags { display: none; }
+[data-sa="4"] .sp-mq { display: flex; align-items: center; gap: .35em; width: max-content; white-space: nowrap; padding-right: .35em; animation: spmq 38s linear infinite; }
+[data-sa="4"] .sp-i:nth-child(even) .sp-mq { animation-direction: reverse; }
+[data-sa="4"] .sp-i.on .sp-mq { animation-duration: 18s; }
+[data-sa="4"] .sp-mq i { padding: .7em 1.2em; border-radius: 999px; background: var(--c); color: #1c1c1c; font: 400 clamp(13px, 1.1vw, 17px)/1 Inter, system-ui, sans-serif; font-style: normal; letter-spacing: 0; white-space: nowrap; }
+.sp-mq { display: none; }
+@keyframes spmq { to { transform: translateX(-50%); } }
 
-/* 4 Dark: black panel, white type, outlined cards that slide sideways (like 1); a card turns yellow under the mouse. */
-[data-sa="4"] .sa-pin { background: var(--ink); color: #fff; border-radius: 28px; margin: 0 12px; }
-[data-sa="4"] .sa-card { border-color: #ffffff40; transition: background .3s, color .3s, border-color .3s, opacity .3s; }
-[data-sa="4"] .sa-card:hover { background: var(--hl); color: var(--ink); border-color: var(--hl); }
-[data-sa="4"] .sa-small { color: #ffffffb3; }
+/* 5 Wheel: the list stays on screen and rolls like a drum as you scroll (sas.js turns it). Navy. */
+[data-sa="5"] .sp { background: #10162a; }
+[data-sa="5"] .sp-wheel { height: 260svh; }
+[data-sa="5"] .sp-stage { position: sticky; top: 0; height: 100svh; perspective: 1200px; }
+[data-sa="5"] .sp-list { position: relative; height: 100%; margin: 0; }
+[data-sa="5"] .sp-i { position: absolute; left: 0; right: 0; top: 50%; color: #6f7894; transform-origin: 50% 50% -1.6em; will-change: transform; }
+[data-sa="5"] .sp-i.on { color: #fff; }
+[data-sa="5"] .sp-tags b { background: #2a3456; color: #fff; }
+[data-sa="5"] .sp-tags b:nth-child(3n) { background: #ff7a45; color: #10162a; }
 
-/* 5 Columns: four ruled columns under the big line; items fade in one after another. */
-[data-sa="5"] .sa-row { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 24px; gap: 0; }
-[data-sa="5"] .sa-lead { grid-column: 1 / -1; flex-direction: row; align-items: end; margin-bottom: 8svh; }
-[data-sa="5"] .sa-big { max-width: 16ch; }
-[data-sa="5"] .sa-card { padding: 0 24px 0; border: 0; border-left: 1px solid var(--ink); border-radius: 0; }
-[data-sa="5"] .sa-card h3 { display: inline; background: linear-gradient(transparent 62%, var(--hl) 62%); }
-[data-sa="5"] .sa-card ul { margin-top: 26px; }
-[data-sa="5"] .sa-card li { opacity: 0; transform: translateY(10px); transition: opacity .5s, transform .5s; transition-delay: calc(var(--i) * 70ms); }
-[data-sa="5"] .sa-card.in li { opacity: 1; transform: none; }
+/* 6 Spotlight: soft grey; the other lines blur out, and the lit line's pills gather around the mouse. */
+[data-sa="6"] .sp { background: #e9e8e4; color: #111; }
+[data-sa="6"] .sp-l { color: #111; }
+[data-sa="6"] .sp-i { color: #111; filter: blur(6px); opacity: .35; transition: filter .4s, opacity .4s; }
+[data-sa="6"] .sp-i.on { filter: none; opacity: 1; }
+[data-sa="6"] .sp-tags { inset: auto; left: var(--mx, 55%); top: var(--my, 50%); width: 0; height: 0; transition: left .5s var(--ease-out), top .5s var(--ease-out); }
+[data-sa="6"] .sp-tags b { left: calc((var(--i) - 2) * 7.5em); top: calc(var(--y) * 1.6); }
 
 @media (width <= 760px) {
-  [data-sa="2"] .sa-row, [data-sa="3"] .sa-row { padding: 0; overflow: visible; margin: 0; }
-  [data-sa="2"] .sa-card { grid-template-columns: 1fr; min-height: 0; padding: 28px; top: calc(80px + var(--n) * 14px); }
-  [data-sa="3"] .sa-card { grid-template-columns: 1fr; }
-  [data-sa="4"] .sa-pin { margin: 0 -4px; padding: 28px 0; }
-  [data-sa="5"] .sa-row { grid-template-columns: 1fr 1fr; gap: 32px 0; overflow: visible; margin: 0; padding: 0; }
-  [data-sa="5"] .sa-lead { flex-direction: column; align-items: start; }
+  [data-sa="2"] .sp-tags { display: none; }
+  [data-sa="4"] .sp-list { margin-left: -18px; margin-right: -18px; }
+  [data-sa="5"] .sp-wheel { height: 200svh; }
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-sa="3"] .sa-card h3 span, [data-sa="5"] .sa-card li { transform: none; opacity: 1; transition: none; }
+  [data-sa="4"] .sp-mq { animation: none; }
 }
 
-/* The switcher itself. */
+/* The switcher. */
 .sas { position: fixed; right: 16px; bottom: 16px; z-index: 99; display: flex; gap: 4px; padding: 6px; border-radius: 999px; background: #111; font: 600 13px/1 Inter, system-ui, sans-serif; }
 .sas button { width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; }
 .sas button[aria-pressed="true"] { background: var(--hl); color: #111; }

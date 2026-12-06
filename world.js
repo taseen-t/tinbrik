@@ -470,25 +470,27 @@ function drawIntro(life) {
 
 requestAnimationFrame(frame);
 
-// Everything we do (Buzz layout): on wide screens the row slides left as the pinned section is scrolled through.
-const saTrack = document.querySelector('.sa-track');
-if (saTrack) {
-  const pin = saTrack.querySelector('.sa-pin'), row = saTrack.querySelector('.sa-row'), cards = [...row.querySelectorAll('.sa-card')];
-  const wide = matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)');
-  let span = 0;
-  const slide = () => {
-    const x = span ? Math.min(span, Math.max(0, -saTrack.getBoundingClientRect().top)) : 0;
-    row.style.transform = span ? `translateX(${-x}px)` : '';
-    cards.forEach((c) => c.classList.toggle('far', !!span && c.getBoundingClientRect().left > innerWidth - c.offsetWidth * 0.5));
+// Our specialties (Athletics): the line nearest the middle of the screen is lit, or the one under the mouse.
+const spItems = [...document.querySelectorAll('.sp-i')];
+if (spItems.length) {
+  let hover = null;
+  const light = () => {
+    let best = hover;
+    if (!best) {
+      let d = Infinity;
+      for (const li of spItems) {
+        const r = li.getBoundingClientRect(), dd = Math.abs(r.top + r.height / 2 - innerHeight / 2);
+        if (dd < d) { d = dd; best = li; }
+      }
+      const r = best.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) best = null;
+    }
+    spItems.forEach((li) => li.classList.toggle('on', li === best));
   };
-  const size = () => {
-    row.style.transform = '';
-    span = wide.matches && getComputedStyle(pin).position === 'sticky' ? Math.max(0, row.getBoundingClientRect().right - innerWidth) : 0;
-    saTrack.style.height = span ? `calc(100svh + ${span}px)` : '';
-    slide();
-  };
-  addEventListener('scroll', slide, { passive: true });
-  addEventListener('resize', size);
-  wide.addEventListener('change', size);
-  size();
+  spItems.forEach((li) => {
+    li.addEventListener('pointerenter', () => { hover = li; light(); });
+    li.addEventListener('pointerleave', () => { hover = null; light(); });
+  });
+  addEventListener('scroll', light, { passive: true });
+  light();
 }

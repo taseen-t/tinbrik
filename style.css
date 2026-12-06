@@ -294,19 +294,24 @@ details[open] .sv-plus::after { rotate: 0deg; }
 /* Everything we do: Buzz Interactive's service groups (Taseen, 6 Dec), in our rows and chips. */
 .sa { margin-top: 12svh; }
 .sa-steps { margin: 0; padding: 0; list-style: none; }
-/* Buzz Interactive's services row (buzzinteractive.co, Taseen 6 Dec: "only the text"): a big line, then outlined cards
-   with a title and a plain list. On wide screens the section pins and the row slides sideways as you scroll (world.js);
-   cards still off to the right are faded. Phones swipe the row instead. */
-.sa-track { position: relative; margin: 0 0 12svh; }
-.sa-pin { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; overflow: hidden; }
-.sa-row { display: flex; align-items: stretch; gap: 32px; width: max-content; padding: 0 24px; will-change: transform; }
-.sa-lead { flex: 0 0 min(560px, 40vw); display: flex; flex-direction: column; gap: 28px; align-self: stretch; justify-content: space-between; }
-.sa-big { margin: 0; font-size: clamp(36px, 3.8vw, 58px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.05; text-wrap: balance; }
-.sa-small { margin: 0; max-width: 30ch; font-size: 16px; line-height: 1.6; }
-.sa-card { flex: 0 0 clamp(280px, 26vw, 400px); padding: 26px 26px 30px; border: 1px solid var(--ink); border-radius: 20px; transition: opacity .3s; }
-.sa-card h3 { margin: 0 0 22px; font-size: clamp(26px, 2.4vw, 36px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.1; }
-.sa-card ul { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 18px; font-weight: 300; }
-.sa-card.far { opacity: .3; }
+/* Our specialties: copied from Athletics (Taseen's Pinterest pick 16, 6 Dec). Dark panel, four huge light serif lines
+   lettered A-D; the line nearest the middle of the screen (or under the mouse) turns white and its services pop out
+   around it as coloured pills (world.js sets .on). Then "How we do it". */
+.sp { margin: 12svh 0 0; padding: 7svh 34px 12svh; border-radius: 28px; background: #1c1c1c; color: #fff; overflow: clip; }
+.sp-k { margin: 0; font-size: 17px; }
+.sp-list { margin: 9svh 0 14svh; padding: 0; list-style: none; }
+.sp-i { position: relative; display: grid; grid-template-columns: 130px 1fr; align-items: baseline; font: 300 clamp(48px, 8.6vw, 148px)/1.02 Newsreader, Georgia, serif; letter-spacing: -0.035em; color: #8e8e8e; cursor: default; transition: color .35s; }
+.sp-l { font: 400 22px/1 Inter, system-ui, sans-serif; letter-spacing: 0; color: #fff; }
+.sp-i.on { color: #fff; }
+.sp-tags { position: absolute; inset: 0 0 0 130px; pointer-events: none; font: 400 clamp(13px, 1.2vw, 18px)/1 Inter, system-ui, sans-serif; letter-spacing: 0; }
+.sp-tags b { position: absolute; left: var(--x); top: calc(50% + var(--y)); padding: .9em 1.35em; border-radius: 999px; background: var(--c); color: #1c1c1c; font-weight: 400; white-space: nowrap; opacity: 0; transform: translateY(-50%) scale(.4) rotate(0deg); transition: opacity .25s, transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+.sp-i.on .sp-tags b { opacity: 1; transform: translateY(-50%) scale(1) rotate(var(--r)); transition-delay: calc(var(--i) * 60ms); }
+.sp-how { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px 8vw; align-items: start; }
+.sp-how .sp-k { grid-column: 1 / -1; }
+.sp-big { margin: 3svh 0 0; font: 300 clamp(40px, 5.2vw, 88px)/1 Newsreader, Georgia, serif; letter-spacing: -0.03em; }
+.sp-p { margin-top: 3svh; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.4; }
+.sp-p p { margin: 0 0 1em; }
+.sa-steps { margin-top: 12svh; }
 .sa-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 0; }
 .sa-steps li { display: flex; flex-direction: column; gap: 6px; padding: 22px; border-radius: 14px; background: var(--surface); }
 .sa-steps b { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
@@ -411,18 +416,18 @@ details[open] .hw-x::after { rotate: 0deg; }
   .sv-top { margin-left: 0; }
   .sv-list { grid-template-columns: 1fr; }
   .sv-c:nth-child(2) { margin-top: 0; }
-  .sa-pin { position: static; height: auto; display: block; overflow: visible; }
-  .sa-row { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 8px 16px 16px; align-items: stretch; scrollbar-width: none; transform: none !important; }
-  .sa-lead { flex-basis: 82vw; scroll-snap-align: start; }
-  .sa-card { flex-basis: 78vw; scroll-snap-align: start; }
+  .sp { margin-left: -8px; margin-right: -8px; padding: 40px 18px 56px; border-radius: 22px; }
+  .sp-i { grid-template-columns: 28px 1fr; font-size: clamp(38px, 11.5vw, 60px); }
+  .sp-l { font-size: 14px; }
+  .sp-tags { left: 28px; font-size: 11px; }
+  .sp-how { grid-template-columns: 1fr; }
   .sa-steps { grid-template-columns: 1fr 1fr; }
   .foot { padding-inline: 16px; }
   .ft-cols { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sa-pin { position: static; height: auto; overflow: visible; padding: 8svh 0; }
-  .sa-row { flex-wrap: wrap; }
+  .sp-tags b { transition: none; }
   .sv-c details { transform: none; }
   .hw-faq details[open] p { animation: none; }
   .hw-h em { transition: none; }
