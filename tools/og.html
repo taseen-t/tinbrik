@@ -12,11 +12,18 @@
   h1 em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -0.02em; }
   h1 mark { background: linear-gradient(transparent 62%, #ffe36e 62%); color: inherit; }
   .url { font-size: 22px; color: #11111199; }
-  .shots { position: relative; }
-  .shots img { position: absolute; border-radius: 12px; box-shadow: 0 18px 44px #1111111f, 0 0 0 1px #1111110f; }
-  .a { top: 40px; left: 40px; width: 560px; }
-  .b { top: 430px; left: 40px; width: 272px; }
-  .c { top: 430px; left: 328px; width: 272px; }
+  /* Right side: a tilted collage like the hero wall: two site screenshots mixed with props cut from the concepts. */
+  .shots { position: relative; overflow: hidden; }
+  .shots img { position: absolute; border-radius: 14px; box-shadow: 0 18px 40px #11111124, 0 0 0 1px #1111110d; }
+  .shots img.prop { border-radius: 0; box-shadow: none; filter: drop-shadow(0 14px 22px #11111129); }
+  .s1 { top: 26px;  left: 30px;  width: 420px; rotate: -3deg; }
+  .s2 { top: 330px; left: 250px; width: 400px; rotate: 4deg; }
+  .p1 { top: 40px;  left: 440px; width: 200px; rotate: 6deg; }
+  .p2 { top: 250px; left: 18px;  width: 170px; rotate: -6deg; }
+  .p3 { top: 300px; left: 175px; width: 150px; rotate: 5deg; }
+  .p4 { top: 238px; left: 470px; width: 170px; rotate: -4deg; }
+  .p5 { top: 470px; left: 40px;  width: 190px; rotate: 3deg; }
+  .p6 { top: 205px; left: 330px; width: 150px; rotate: -8deg; }
 </style></head>
 <body><div class="card">
   <div class="left">
@@ -25,8 +32,13 @@
     <div class="url">tinbrik.com</div>
   </div>
   <div class="shots">
-    <img class="a" src="../portfolio/projects/segwise-1.webp" alt="">
-    <img class="b" src="../portfolio/projects/extend-robotics-1.webp" alt="">
-    <img class="c" src="../portfolio/projects/hacken-1.webp" alt="">
+    <img class="s1" src="../portfolio/projects/segwise-1.webp" alt="">
+    <img class="s2" src="../portfolio/projects/hacken-1.webp" alt="">
+    <img class="prop p1" src="../portfolio/wall/p02.webp" alt="">
+    <img class="prop p2" src="../portfolio/wall/p09.webp" alt="">
+    <img class="prop p3" src="../portfolio/wall/p11.webp" alt="">
+    <img class="prop p4" src="../portfolio/wall/p03.webp" alt="">
+    <img class="prop p5" src="../portfolio/wall/p05.webp" alt="">
+    <img class="prop p6" src="../portfolio/wall/p01.webp" alt="">
   </div>
 </div></body></html>
