@@ -294,14 +294,16 @@ details[open] .sv-plus::after { rotate: 0deg; }
 /* Everything we do: Buzz Interactive's service groups (Taseen, 6 Dec), in our rows and chips. */
 .sa { margin-top: 12svh; }
 .sa-list, .sa-steps { margin: 0 0 12svh; padding: 0; list-style: none; }
-.sa-r { display: grid; grid-template-columns: 64px minmax(0, 1.1fr) minmax(0, 1.4fr); gap: 16px 24px; align-items: start; padding: 28px 0; border-top: 1px solid var(--faint); }
-.sa-r:last-child { border-bottom: 1px solid var(--faint); }
-.sa-no { font-size: var(--fs-s); color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 6px; }
-.sa-k h3 { margin: 0 0 6px; font-size: clamp(26px, 2.6vw, 40px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; }
-.sa-k p { margin: 0; color: var(--muted); }
-.sa-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 4px 0 0; list-style: none; }
-.sa-tags li { padding: 8px 14px; border-radius: 99px; background: var(--pill); font-size: var(--fs-s); transition: background .2s; }
-.sa-r:hover .sa-tags li { background: var(--pill-hover); }
+/* Clay-style blocks (clay.global/services, Taseen's pick 6 Dec): text and list on the left, a big framed picture on the right. */
+.sa-b { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 32px 56px; align-items: center; padding: 48px 0; border-top: 1px solid var(--faint); }
+.sa-t { display: flex; flex-direction: column; gap: 14px; max-width: 460px; }
+.sa-t .sa-no { padding: 0; }
+.sa-t h3 { margin: 0; font-size: clamp(32px, 3.4vw, 52px); font-weight: 500; letter-spacing: -0.035em; line-height: 1; }
+.sa-t p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--muted); }
+.sa-sub { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; font-weight: 500; }
+.sa-pic { margin: 0; display: grid; place-items: center; grid-template: minmax(0, 1fr) / minmax(0, 1fr); aspect-ratio: 16 / 10; padding: 7%; border-radius: 18px; background: var(--bg); overflow: hidden; }
+.sa-pic img { display: block; max-width: 100%; max-height: 100%; min-height: 0; border-radius: 10px; box-shadow: 0 30px 60px -30px #11111166, 0 0 0 1px #1111110f; transition: scale .6s var(--ease-out); }
+.sa-b:hover .sa-pic img { scale: 1.03; }
 .sa-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 0; }
 .sa-steps li { display: flex; flex-direction: column; gap: 6px; padding: 22px; border-radius: 14px; background: var(--surface); }
 .sa-steps b { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
@@ -406,8 +408,7 @@ details[open] .hw-x::after { rotate: 0deg; }
   .sv-top { margin-left: 0; }
   .sv-list { grid-template-columns: 1fr; }
   .sv-c:nth-child(2) { margin-top: 0; }
-  .sa-r { grid-template-columns: 40px 1fr; }
-  .sa-tags { grid-column: 2; }
+  .sa-b { grid-template-columns: 1fr; padding: 32px 0; }
   .sa-steps { grid-template-columns: 1fr 1fr; }
   .foot { padding-inline: 16px; }
   .ft-cols { grid-template-columns: 1fr; }
