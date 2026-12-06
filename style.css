@@ -291,6 +291,21 @@ details[open] .sv-plus::after { rotate: 0deg; }
 .sv-c details { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s var(--ease-out); }
 
 /* Under the services: "prices on request" strip, then the FAQ (no price list: people ask for a quote). */
+/* Everything we do: Buzz Interactive's service groups (Taseen, 6 Dec), in our rows and chips. */
+.sa { margin-top: 12svh; }
+.sa-list, .sa-steps { margin: 0 0 12svh; padding: 0; list-style: none; }
+.sa-r { display: grid; grid-template-columns: 64px minmax(0, 1.1fr) minmax(0, 1.4fr); gap: 16px 24px; align-items: start; padding: 28px 0; border-top: 1px solid var(--faint); }
+.sa-r:last-child { border-bottom: 1px solid var(--faint); }
+.sa-no { font-size: var(--fs-s); color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 6px; }
+.sa-k h3 { margin: 0 0 6px; font-size: clamp(26px, 2.6vw, 40px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; }
+.sa-k p { margin: 0; color: var(--muted); }
+.sa-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 4px 0 0; list-style: none; }
+.sa-tags li { padding: 8px 14px; border-radius: 99px; background: var(--pill); font-size: var(--fs-s); transition: background .2s; }
+.sa-r:hover .sa-tags li { background: var(--pill-hover); }
+.sa-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 0; }
+.sa-steps li { display: flex; flex-direction: column; gap: 6px; padding: 22px; border-radius: 14px; background: var(--surface); }
+.sa-steps b { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
+.sa-steps li > span:last-child { color: var(--muted); }
 .hw { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 14svh; }
 .hw-h { margin: 0; font-size: clamp(40px, 5vw, 76px); line-height: 1; letter-spacing: -0.04em; font-weight: 500; text-wrap: balance; }
 .hw-h em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -0.02em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
@@ -391,6 +406,9 @@ details[open] .hw-x::after { rotate: 0deg; }
   .sv-top { margin-left: 0; }
   .sv-list { grid-template-columns: 1fr; }
   .sv-c:nth-child(2) { margin-top: 0; }
+  .sa-r { grid-template-columns: 40px 1fr; }
+  .sa-tags { grid-column: 2; }
+  .sa-steps { grid-template-columns: 1fr 1fr; }
   .foot { padding-inline: 16px; }
   .ft-cols { grid-template-columns: 1fr; }
 }
