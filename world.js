@@ -471,8 +471,30 @@ function drawIntro(life) {
 requestAnimationFrame(frame);
 
 // Our specialties (Athletics): the line nearest the middle of the screen is lit, or the one under the mouse.
-const spItems = [...document.querySelectorAll('.sp-i')];
-if (spItems.length) {
+// Also splits the words for the letter sweep and the word-by-word rise, and moves the pills with the mouse.
+const sp = document.querySelector('.sp');
+if (sp) {
+  const spItems = [...sp.querySelectorAll('.sp-i')];
+  const split = (el, cls, parts) => {
+    el.setAttribute('aria-label', el.textContent);
+    el.innerHTML = parts.map((t, k) => (t === ' ' ? ' ' : `<span class="${cls}" style="--k:${k}" aria-hidden="true">${t}</span>`)).join('');
+  };
+  spItems.forEach((li, n) => {
+    li.style.setProperty('--n', n);
+    const w = li.querySelector('.sp-w');
+    split(w, 'ch', [...w.textContent]);
+  });
+  const big = sp.querySelector('.sp-big');
+  const em = big.querySelector('em');
+  const before = big.firstChild.textContent.trim().split(/\s+/);
+  big.innerHTML = before.map((t, k) => `<span class="wd" style="--k:${k}">${t}</span>`).join(' ') + ` <span class="wd" style="--k:${before.length}"><em>${em.textContent}</em></span>`;
+
+  const reveal = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  reveal.observe(sp);
+  reveal.observe(sp.querySelector('.sp-how'));
+
   let hover = null;
   const light = () => {
     let best = hover;
@@ -490,6 +512,11 @@ if (spItems.length) {
   spItems.forEach((li) => {
     li.addEventListener('pointerenter', () => { hover = li; light(); });
     li.addEventListener('pointerleave', () => { hover = null; light(); });
+  });
+  sp.addEventListener('pointermove', (e) => {
+    const r = sp.getBoundingClientRect();
+    sp.style.setProperty('--px', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+    sp.style.setProperty('--py', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
   });
   addEventListener('scroll', light, { passive: true });
   light();
