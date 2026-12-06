@@ -518,6 +518,11 @@ if (sp) {
     sp.style.setProperty('--px', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
     sp.style.setProperty('--py', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
   });
-  addEventListener('scroll', light, { passive: true });
-  light();
+  // Lines drift sideways as the panel passes through the screen (odd lines one way, even the other).
+  const drift = () => {
+    const r = sp.getBoundingClientRect();
+    sp.style.setProperty('--sx', Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight)).toFixed(3));
+  };
+  addEventListener('scroll', () => { light(); drift(); }, { passive: true });
+  light(); drift();
 }
