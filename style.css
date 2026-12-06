@@ -260,7 +260,7 @@ html.oven body::after {
 .sv-link span { display: inline-block; margin-left: 6px; color: var(--muted); transition: translate .3s var(--ease-out); }
 .sv-link:hover span { translate: 4px 0; }
 .sv-bar { display: flex; justify-content: space-between; margin: 9svh 0 20px; color: var(--muted); }
-.sv-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: start; margin: 0; padding: 0; list-style: none; }
+.sv-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; align-items: start; margin: 0; padding: 0; list-style: none; }
 .sv-c:nth-child(2) { margin-top: 56px; } /* Clay's staggered row */
 /* Each card is a native <details>: click to open its list (the height animates in Chrome via interpolate-size). */
 .sv-c details { border-radius: 14px; overflow: hidden; background: var(--surface); interpolate-size: allow-keywords; }
@@ -333,9 +333,7 @@ details[open] .hw-x::after { rotate: 0deg; }
 /* Basic/Dept's big line + Locomotive's ruled columns and giant type */
 .foot { container-type: inline-size; display: flex; flex-direction: column; gap: 14svh; padding: 18svh 24px 24px; margin-top: 48px; border-top: 1px solid var(--faint); }
 .foot a { color: inherit; text-decoration: none; }
-.ft-top { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
-.ft-left { display: flex; flex-direction: column; gap: 32px; }
-.ft-tag { color: var(--muted); }
+.ft-top { max-width: 900px; }
 .ft-big { margin: 0; max-width: 22ch; font-size: clamp(28px, 3.4vw, 52px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 500; }
 .ft-big a { display: inline-block; border-bottom: 3px solid var(--hl); }
 .ft-big a:hover { background: var(--hl); }
@@ -392,7 +390,7 @@ details[open] .hw-x::after { rotate: 0deg; }
   .sv-list { grid-template-columns: 1fr; }
   .sv-c:nth-child(2) { margin-top: 0; }
   .foot { padding-inline: 16px; }
-  .ft-top, .ft-cols { grid-template-columns: 1fr; }
+  .ft-cols { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -434,7 +432,7 @@ details[open] .hw-x::after { rotate: 0deg; }
 .lb-chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .lb .lb-list { position: relative; height: clamp(300px, 34vw, 480px); }
 .lb li { position: absolute; left: 50%; top: 0; width: clamp(260px, 36vw, 560px);
-  translate: calc(-50% + var(--d) * 58%) calc(var(--a, 0) * 26px); rotate: calc(var(--d) * 4deg); scale: calc(1 - var(--a, 0) * .14);
+  translate: calc(-50% + var(--d) * 44%) calc(var(--a, 0) * 26px); rotate: calc(var(--d) * 4deg); scale: calc(1 - var(--a, 0) * .14);
   transition: translate .7s var(--ease-out), rotate .7s var(--ease-out), scale .7s var(--ease-out), opacity .4s; }
 .lb .lb-img { aspect-ratio: 4 / 3; border-radius: 18px; box-shadow: 0 24px 50px -28px #11111180; }
 .lb li:not([data-on]) .lb-img::after { content: ""; position: absolute; inset: 0; background: #ffffff38; }
