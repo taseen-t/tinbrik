@@ -293,7 +293,6 @@ details[open] .sv-plus::after { rotate: 0deg; }
 /* Under the services: "prices on request" strip, then the FAQ (no price list: people ask for a quote). */
 /* Everything we do: Buzz Interactive's service groups (Taseen, 6 Dec), in our rows and chips. */
 .sa { margin-top: 12svh; }
-.sa-steps { margin: 0; padding: 0; list-style: none; }
 /* Our specialties: copied from Athletics (Taseen's Pinterest pick 16, 6 Dec), in Tinbrik colours. Four huge light serif
    lines lettered A-D; the line nearest the middle of the screen (or under the mouse) lights up and its services pop out
    around it as pills (world.js sets .on). Motion (Taseen: "more animations and transitions"): the panel opens out as it
@@ -331,11 +330,6 @@ details[open] .sv-plus::after { rotate: 0deg; }
 .sp-p p + p { transition-delay: .15s; }
 .sp-how.in .wd, .sp-how.in .sp-p p { opacity: 1; translate: 0 0; rotate: x 0deg; }
 .sp-how.in em { background-size: 100% 100%; }
-.sa-steps { margin-top: 12svh; }
-.sa-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 0; }
-.sa-steps li { display: flex; flex-direction: column; gap: 6px; padding: 22px; border-radius: 14px; background: var(--surface); }
-.sa-steps b { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
-.sa-steps li > span:last-child { color: var(--muted); }
 .hw { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 14svh; }
 .hw-h { margin: 0; font-size: clamp(40px, 5vw, 76px); line-height: 1; letter-spacing: -0.04em; font-weight: 500; text-wrap: balance; }
 .hw-h em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -0.02em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
@@ -442,7 +436,6 @@ details[open] .hw-x::after { rotate: 0deg; }
   .sp-tags { left: 28px; font-size: 11px; }
   .sp-tags b { left: calc(var(--x) * .62); }
   .sp-how { grid-template-columns: 1fr; }
-  .sa-steps { grid-template-columns: 1fr 1fr; }
   .foot { padding-inline: 16px; }
   .ft-cols { grid-template-columns: 1fr; }
 }
