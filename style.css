@@ -548,3 +548,5 @@ details[open] .hw-x::after { rotate: 0deg; }
 .held .pg-pp::after { display: none; }
 .held .pg-pp::before { left: 12px; top: 10px; width: 0; height: 0; border-radius: 0; background: none; border-style: solid; border-width: 6px 0 6px 10px; border-color: #0000 #0000 #0000 #fff; } /* play triangle once paused */
 @media (prefers-reduced-motion: reduce) { .pg { display: none; } }
+.ft-mail a { color: inherit; }
+.ft-mail a:hover { color: var(--ink); }
