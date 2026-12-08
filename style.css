@@ -548,5 +548,63 @@ details[open] .hw-x::after { rotate: 0deg; }
 .held .pg-pp::after { display: none; }
 .held .pg-pp::before { left: 12px; top: 10px; width: 0; height: 0; border-radius: 0; background: none; border-style: solid; border-width: 6px 0 6px 10px; border-color: #0000 #0000 #0000 #fff; } /* play triangle once paused */
 @media (prefers-reduced-motion: reduce) { .pg { display: none; } }
-.ft-mail a { color: inherit; }
-.ft-mail a:hover { color: var(--ink); }
+
+/* Team: three brothers on yellow disks (Taseen's pick, 8 Dec, "look 27"). Chips pop out on all three while you point
+   at the group (on phones once it is in view); the group tilts toward the mouse and each photo leans to it; names rise
+   letter by letter and wave; the role gets a yellow highlighter. On phones the three become a fanned deck of white
+   cards and a tap brings one to the front. The mouse pointer stays the normal one (Taseen).
+   team.js sets .in (played in), .all (chips on), .on (pointed at / tapped), --px/--py (mouse), --gx/--gy (photo lean). */
+.tm { padding: 12svh 24px 0; }
+.tm-top { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 760px; margin: 0 auto 44px; text-align: center; }
+.tm-list { position: relative; z-index: 1; display: flex; justify-content: center; gap: clamp(12px, 3vw, 48px); margin: 0; padding: 100px 0 50px; list-style: none; transform: perspective(1400px) rotateY(calc(var(--px, 0) * 7deg)) rotateX(calc(var(--py, 0) * -5deg)); transition: transform .8s var(--ease-out); }
+.tm-p { position: relative; width: clamp(170px, 21vw, 290px); text-align: center; transition: translate .7s cubic-bezier(.25, 1.8, .45, 1), opacity .4s; transition-delay: calc(var(--i) * .12s + .5s); }
+.tm-p.on { translate: 0 -12px; transition-delay: 0s; }
+.tm:not(.in) .tm-p { translate: 0 60px; opacity: 0; }
+.tm-ph { position: relative; display: block; aspect-ratio: 1; margin-bottom: 18px; translate: var(--gx, 0px) var(--gy, 0px); transition: translate .5s cubic-bezier(.25, 1.6, .45, 1); }
+.tm-ph::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--hl); box-shadow: 0 0 0 6px var(--bg); }
+/* The photo is 20% bigger than the disk: the head pops out of the top, the body is cut by the disk's lower half. */
+.tm-ph img { position: absolute; left: -10%; bottom: 0; width: 120%; height: 120%; object-fit: cover;
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% 58.34% no-repeat, radial-gradient(41.67% 41.67% at 50% 58.33%, #000 99.4%, transparent 100%);
+          mask: linear-gradient(#000 0 0) top / 100% 58.34% no-repeat, radial-gradient(41.67% 41.67% at 50% 58.33%, #000 99.4%, transparent 100%);
+  transition: translate .9s var(--ease-out), opacity .6s; transition-delay: calc(var(--i) * .12s + .18s); }
+.tm:not(.in) .tm-ph img { translate: 0 25%; opacity: 0; }
+.tm-n { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.tm-n b { font-size: 20px; line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; white-space: nowrap; }
+.tm-n b .ch { display: inline-block; white-space: pre; transition: translate .8s cubic-bezier(.3, 1.4, .5, 1), rotate .8s var(--ease-out), opacity .5s; transition-delay: calc(var(--i) * 150ms + var(--k) * 30ms + .6s); }
+.tm:not(.in) .tm-n b .ch { translate: 0 110%; rotate: 12deg; opacity: 0; }
+.tm-p.on .tm-n b .ch { animation: sp-wave .7s cubic-bezier(.3, 1.6, .5, 1) calc(var(--k) * 28ms) both; }
+.tm-n > span { padding: 0 4px; color: var(--muted); background: linear-gradient(transparent 55%, var(--hl) 55%) no-repeat 0 0 / 0% 100%;
+  transition: background-size .6s var(--ease-out), color .3s, translate .7s var(--ease-out) calc(var(--i) * .12s + .8s), opacity .5s calc(var(--i) * .12s + .8s); }
+.tm:not(.in) .tm-n > span { opacity: 0; translate: 0 14px; }
+.tm-p.on .tm-n > span { background-size: 100% 100%; color: var(--ink); }
+.tm-mail { margin: 0; color: var(--muted); text-align: center; }
+.tm-mail a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); }
+
+/* Chips: the Specialties pills, springy, floating, leaning with the mouse; one under the mouse grows and turns ink. */
+.tm-tags { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.tm-tags b { position: absolute; left: var(--x); top: var(--y); padding: .8em 1.2em; border-radius: 999px; background: var(--c); color: var(--ink); font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; box-shadow: 0 0 0 1px #11111114, 0 10px 24px -12px #11111155; opacity: 0; scale: .3; rotate: 0deg;
+  translate: calc(var(--px, 0) * (16px + var(--j) * 10px)) calc(var(--py, 0) * (12px + var(--j) * 6px) + 50px);
+  transition: opacity .25s, scale .3s ease-in, rotate .4s, translate .5s ease-in, background-color .2s, color .2s; }
+.tm.all .tm-tags b { pointer-events: auto; opacity: 1; scale: 1; rotate: var(--r); translate: calc(var(--px, 0) * (16px + var(--j) * 10px)) calc(var(--py, 0) * (12px + var(--j) * 6px));
+  transition: opacity .3s, scale .7s cubic-bezier(.25, 2, .45, 1), rotate .8s cubic-bezier(.25, 2.2, .45, 1), translate .7s var(--ease-out), background-color .2s, color .2s; transition-delay: calc(var(--i) * 120ms + var(--j) * 70ms); animation: sp-float 2.8s ease-in-out calc(var(--j) * -.6s - var(--i) * .4s) infinite; }
+.tm.all .tm-tags b:hover { scale: 1.15; rotate: 0deg; background: var(--ink); color: #fff; transition-delay: 0s; }
+
+@media (max-width: 760px) {
+  .tm { padding: 10svh 16px 0; }
+  .tm-list { display: block; height: 380px; padding: 0; transform: none; }
+  .tm-p { position: absolute; left: 50%; top: 20px; box-sizing: border-box; width: 46vw; margin-left: -23vw; padding: 12px 10px 14px; border-radius: 20px; background: #fff; box-shadow: 0 24px 50px -24px #11111170, 0 0 0 1px #1111110f; transform-origin: 50% 120%; transition: rotate .8s var(--ease-out), translate .8s var(--ease-out), scale .4s, opacity .4s; transition-delay: calc(var(--i) * .08s + .3s); }
+  .tm.in .tm-p:nth-child(1) { rotate: -8deg; translate: -27% 5%; }
+  .tm.in .tm-p:nth-child(3) { rotate: 8deg; translate: 27% 5%; }
+  .tm-p:nth-child(2) { z-index: 1; }
+  .tm-p.on { z-index: 3; scale: 1.04; }
+  .tm-ph { margin: 10% 0 10px; }
+  .tm-ph::before { box-shadow: none; }
+  .tm-n b { font-size: 14px; }
+  .tm-n > span { font-size: 11px; white-space: nowrap; }
+  .tm-tags { position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 8px; }
+  .tm-tags b { position: static; padding: .55em .8em; font-size: 10px; translate: 0 20px; }
+  .tm.all .tm-tags b { translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tm *, .tm *::before, .tm *::after { transition: none !important; animation: none !important; }
+}
