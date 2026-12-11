@@ -1,0 +1,182 @@
+[
+  {
+    "slug": "ai-startup-website-design",
+    "nav": "AI startups",
+    "title": "Website design for AI startups",
+    "h1": "Website design for AI startups",
+    "description": "Tinbrik designs and builds websites for AI startups: a clear story for a hard-to-explain product, real motion and a fast Next.js build. Written quote first.",
+    "line": "AI products are hard to explain in one screen. We design the site that does it, then build it ourselves.",
+    "picks": [
+      "prem",
+      "claude-mem",
+      "zeroclick"
+    ],
+    "get": [
+      [
+        "One clear line",
+        "We work out the sentence a visitor needs to get your product in five seconds, then build the first screen around it."
+      ],
+      [
+        "Show the product, not a robot",
+        "Real screens, a short demo or a moving diagram of what the model does, instead of stock AI art."
+      ],
+      [
+        "Proof where people decide",
+        "Benchmarks, security notes and the people behind it sit next to the sign-up button, not three scrolls down."
+      ],
+      [
+        "Design and build",
+        "Talha and Taha design in Figma, Taseen builds it in Next.js. One team, so what you approve is what ships."
+      ],
+      [
+        "Ready for search",
+        "Fast pages, real headings, titles, link previews and a sitemap from day one."
+      ]
+    ],
+    "faq": [
+      [
+        "Do you only work with AI companies?",
+        "No, but most of our concepts are for AI and developer-tool companies, so we know how those buyers read a page."
+      ],
+      [
+        "Can you work from our existing brand?",
+        "Yes. We use your logo, colours and type, and only suggest changes where they help the site."
+      ]
+    ]
+  },
+  {
+    "slug": "saas-website-design",
+    "nav": "SaaS",
+    "title": "SaaS website design",
+    "h1": "SaaS website design",
+    "description": "Tinbrik designs and builds SaaS websites: home page, product and pricing pages built around one sign-up or demo action. Next.js build, written quote first.",
+    "line": "A SaaS site has one job: get the right people to start a trial or book a demo. We design every page around that.",
+    "picks": [
+      "segwise",
+      "keploy",
+      "cratedb"
+    ],
+    "get": [
+      [
+        "Home page as a sales argument",
+        "Problem, product, proof and one main action, in that order."
+      ],
+      [
+        "Product and feature pages",
+        "One page per job your product does, each with real screens and its own call to action."
+      ],
+      [
+        "Pricing that is easy to read",
+        "Plans side by side, the differences visible at a glance, questions answered under the table."
+      ],
+      [
+        "Built to change",
+        "A small set of reusable sections, so new pages and launches don't need a redesign."
+      ],
+      [
+        "Ready for search",
+        "Fast pages, real headings, titles, link previews and a sitemap from day one."
+      ]
+    ],
+    "faq": [
+      [
+        "Can you redesign only part of our site?",
+        "Yes. Many teams start with the home page or pricing page and do the rest later."
+      ],
+      [
+        "Do you write the copy?",
+        "We draft headlines and section copy with you. You know the product; we make it short and clear."
+      ]
+    ]
+  },
+  {
+    "slug": "nextjs-website-development",
+    "nav": "Next.js",
+    "title": "Next.js website development for startups",
+    "h1": "Next.js websites for startups",
+    "description": "Tinbrik builds startup websites in Next.js: fast pages, clean code you own, and designs from our own designers. Every concept on our site is a live Next.js build.",
+    "line": "Every concept on this site is a live Next.js build. We design it and write the code, and you get all of it.",
+    "picks": [
+      "control-plane",
+      "hacken",
+      "extend-robotics"
+    ],
+    "get": [
+      [
+        "Fast by default",
+        "Static pages where possible, images sized for each screen, no heavy page builders."
+      ],
+      [
+        "Motion that stays smooth",
+        "Scroll and hover motion on transform and opacity only, so it doesn't stutter on a phone."
+      ],
+      [
+        "Search basics built in",
+        "Titles, descriptions, link previews, structured data and a sitemap generated from your content."
+      ],
+      [
+        "Your code, your hosting",
+        "The repository is yours. We deploy to your Vercel or other host and hand everything over."
+      ],
+      [
+        "From design to build in one team",
+        "Our designers and developer work together, so nothing gets lost between Figma and the browser."
+      ]
+    ],
+    "faq": [
+      [
+        "Can you build from a design we already have?",
+        "Yes. Send the Figma file and we'll quote the build on its own."
+      ],
+      [
+        "Can our team edit the site later?",
+        "Yes. We can connect a CMS for pages your team changes often, or keep it in code if your developers prefer."
+      ]
+    ]
+  },
+  {
+    "slug": "landing-page-design",
+    "nav": "Landing pages",
+    "title": "Landing page design for startups",
+    "h1": "Landing page design for startups",
+    "description": "Tinbrik designs and builds startup landing pages for launches, ads and waitlists: one clear message, one action, live in days. Written quote first.",
+    "line": "One page, one message, one button. For a launch, an ad campaign or a waitlist.",
+    "picks": [
+      "delivr-ai",
+      "hiretrue",
+      "algor"
+    ],
+    "get": [
+      [
+        "One message",
+        "We cut the page down to what a new visitor needs to say yes."
+      ],
+      [
+        "One action",
+        "Sign up, book a demo or join the waitlist. Every section leads back to it."
+      ],
+      [
+        "Made for the traffic you send",
+        "Copy that matches your ad or launch post, so people know they're in the right place."
+      ],
+      [
+        "Mobile first",
+        "Ad and launch visitors often arrive on a phone, so we design that screen first."
+      ],
+      [
+        "Live fast",
+        "Built in Next.js and deployed to your domain, with analytics ready to read."
+      ]
+    ],
+    "faq": [
+      [
+        "Can this grow into a full site later?",
+        "Yes. We build the landing page from reusable sections, so more pages can follow without starting over."
+      ],
+      [
+        "Can you make versions for different ads?",
+        "Yes. We can make variants with different headlines for each campaign."
+      ]
+    ]
+  }
+]

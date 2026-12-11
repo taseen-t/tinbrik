@@ -47,3 +47,40 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 24px 64px; }
   .pj-next { grid-template-columns: 1fr; }
   .pj-next img { grid-column: 1; grid-row: auto; }
 }
+
+/* Service pages (services/<slug>/): built by tools/projects.py from services.json. The work grid leads; the rest is quiet text. */
+.svc-h { max-width: 14ch; text-wrap: balance; }
+.svc-k { margin: 0 0 20px; font-weight: 500; }
+.svc-work ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.svc-work a { display: grid; gap: 4px; color: inherit; text-decoration: none; }
+.svc-work img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: top; border-radius: 14px; margin-bottom: 8px; box-shadow: 0 0 0 1px #1111110f; transition: scale .4s var(--ease-out); }
+.svc-work a:hover img { scale: 1.02; }
+.svc-work b { font-size: 19px; font-weight: 500; letter-spacing: -0.01em; }
+.svc-work span { font-size: var(--fs-s); color: var(--muted); }
+.svc-work a:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
+.svc-note { margin: 16px 0 0; font-size: var(--fs-s); color: var(--muted); }
+
+.svc-get, .svc-faq { margin-top: 88px; }
+.svc-get ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.svc-get li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px 24px; padding: 22px 0; border-bottom: 1px solid #11111118; }
+.svc-get h3 { margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; }
+.svc-get p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--muted); max-width: 52ch; }
+
+.svc-faq { max-width: 820px; border-top: 1px solid var(--ink); }
+.svc-faq .svc-k { margin-top: 20px; }
+.svc-faq details { border-bottom: 1px solid #11111118; }
+.svc-faq summary { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; font-size: 19px; font-weight: 500; cursor: pointer; list-style: none; }
+.svc-faq summary::-webkit-details-marker { display: none; }
+.svc-faq summary::after { content: "+"; color: var(--muted); transition: rotate .25s var(--ease-out); }
+.svc-faq details[open] summary::after { rotate: 45deg; }
+.svc-faq summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+.svc-faq details p { margin: 0 0 20px; max-width: 62ch; font-size: 17px; line-height: 1.5; color: var(--muted); }
+
+.svc-more { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 56px; }
+.svc-more .pj-k { margin-right: 8px; }
+
+@media (max-width: 700px) {
+  .svc-work ul { grid-template-columns: 1fr; }
+  .svc-get li { grid-template-columns: 1fr; }
+  .svc-get, .svc-faq { margin-top: 64px; }
+}
